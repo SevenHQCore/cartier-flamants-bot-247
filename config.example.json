@@ -1,0 +1,12 @@
+﻿{
+  "token": "SECRET_PAR_ENV_DISCORD_TOKEN",
+  "guildId": "SECRET_PAR_ENV_GUILD_ID",
+  "clientId": "SECRET_PAR_ENV_CLIENT_ID",
+  "ownerId": "SECRET_PAR_ENV_OWNER_ID",
+  "fivem": {
+    "serverName": "Cartier Les Flamants",
+    "connectUrl": "https://cfx.re/join/6mmrg7d",
+    "cfxCode": "6mmrg7d",
+    "logo": "https://i.imgur.com/3ZQ3Z6F.png"
+  }
+}

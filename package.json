@@ -1,0 +1,16 @@
+﻿{
+  "name": "cartier-flamants-discord",
+  "version": "1.0.0",
+  "description": "Setup complet serveur Discord FiveM Cartier Les Flamants + bot",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "setup": "node index.js setup",
+    "start": "node index.js",
+    "bot": "node index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5"
+  }
+}

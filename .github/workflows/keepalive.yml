@@ -1,0 +1,58 @@
+﻿name: Cartier Bot 24/7
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: cartier-bot-247
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci --omit=dev
+
+      - name: Keep bot online and hand over before timeout
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          GUILD_ID: ${{ secrets.GUILD_ID }}
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          OWNER_ID: ${{ secrets.OWNER_ID }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -u
+          echo "[$(date -u)] Démarrage du bot Cartier sur GitHub Actions"
+          node index.js &
+          BOT_PID=$!
+          END=$((SECONDS + 20400))
+          while [ "$SECONDS" -lt "$END" ]; do
+            if ! kill -0 "$BOT_PID" 2>/dev/null; then
+              echo "[$(date -u)] Bot tombé, relance..."
+              node index.js &
+              BOT_PID=$!
+            fi
+            sleep 60
+          done
+          echo "[$(date -u)] Passage de relais au run suivant"
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/keepalive.yml/dispatches" \
+            -f ref=main || echo "Dispatch échoué, le cron prendra le relais"
+          kill "$BOT_PID" 2>/dev/null || true
+          sleep 5
