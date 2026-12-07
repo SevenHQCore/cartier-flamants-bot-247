@@ -39,17 +39,24 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -u
+          READY_SENT=0
           echo "[$(date -u)] Démarrage du bot Cartier sur GitHub Actions"
-          node index.js &
+          node index.js > /tmp/bot.log 2>&1 &
           BOT_PID=$!
           END=$((SECONDS + 20400))
           while [ "$SECONDS" -lt "$END" ]; do
             if ! kill -0 "$BOT_PID" 2>/dev/null; then
               echo "[$(date -u)] Bot tombé, relance..."
-              node index.js &
+              node index.js >> /tmp/bot.log 2>&1 &
               BOT_PID=$!
             fi
-            sleep 60
+            if [ "$READY_SENT" -eq 0 ] && grep -q "Connecté en tant que" /tmp/bot.log 2>/dev/null; then
+              READY=$(grep -o "Connecté en tant que.*" /tmp/bot.log | head -1)
+              echo "[$(date -u)] $READY"
+              curl -fsS -d "$READY" "https://ntfy.sh/cartier-flamants-247-9f3k2x" >/dev/null 2>&1 || true
+              READY_SENT=1
+            fi
+            sleep 30
           done
           echo "[$(date -u)] Passage de relais au run suivant"
           gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/keepalive.yml/dispatches" \
