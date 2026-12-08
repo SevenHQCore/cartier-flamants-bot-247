@@ -673,6 +673,9 @@ client.once('ready', async () => {
     log('Enregistrement commandes slash: ' + e.message);
   }
 
+  setInterval(pollTicketAutoReplies, 15000);
+  pollTicketAutoReplies().catch(() => {});
+
   if (MODE === 'setup') {
     try {
       if (!targetGuild) targetGuild = await resolveGuild(client);
@@ -1002,6 +1005,8 @@ async function handleTicketClose(interaction) {
 client.on('messageCreate', async (message) => {
   try {
     if (message.author.bot || !message.guild) return;
+
+
     const content = message.content.trim();
     if (!content.startsWith('!')) return;
 
