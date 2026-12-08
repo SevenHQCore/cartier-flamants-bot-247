@@ -895,7 +895,7 @@ async function handleTicketOpen(interaction) {
   const user = interaction.user;
   const existing = guild.channels.cache.find(c => c.name === `ticket-${user.username.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20)}` && c.parent && c.parent.name.includes('STAFF'));
   if (existing) {
-    return interaction.reply({ content: `Tu as dÃ©jÃ  un ticket: ${existing}`, ephemeral: true });
+    return interaction.reply({ content: `Tu as déjà un ticket : ${existing}`, ephemeral: true });
   }
 
   const parent = guild.channels.cache.find(c => c.type === ChannelType.GuildCategory && c.name.includes('STAFF'));
@@ -904,7 +904,7 @@ async function handleTicketOpen(interaction) {
     { id: guild.roles.everyone.id, deny: [PermissionFlagsBits.ViewChannel] },
     { id: user.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.AttachFiles, PermissionFlagsBits.EmbedLinks] },
   ];
-  for (const k of ['gerance', 'ticketstaff', 'patron', 'souspatron', 'dev']) {
+  for (const k of ['grandgerant', 'gerant', 'gerance', 'ticketstaff', 'patron', 'souspatron', 'dev']) {
     if (roleIds[k]) overwrites.push({ id: roleIds[k], allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory] });
   }
 
@@ -919,14 +919,14 @@ async function handleTicketOpen(interaction) {
 
   const embed = new EmbedBuilder()
     .setColor(THEME.gold)
-    .setTitle('ðŸŽ« Ticket ouvert')
+    .setTitle('🎫 Ticket ouvert')
     .setDescription(
       `Salut ${user}, explique ton besoin clairement.\n\n` +
       `**Merci d'indiquer :**\n` +
-      `â€¢ Type de demande (whitelist / support / report / partenariat)\n` +
-      `â€¢ DÃ©tails prÃ©cis\n` +
-      `â€¢ Preuves si besoin\n\n` +
-      `Un membre du staff va te rÃ©pondre.`
+      `• Type de demande (whitelist / support / report / partenariat)\n` +
+      `• Détails précis\n` +
+      `• Preuves si besoin\n\n` +
+      `Un membre du staff va te répondre.`
     )
     .setFooter({ text: SERVER_NAME })
     .setTimestamp();
@@ -937,10 +937,10 @@ async function handleTicketOpen(interaction) {
   );
 
   await ch.send({ content: `${user} <@&${roleIds.ticketstaff || roleIds.gerance || guild.roles.everyone.id}>`, embeds: [embed], components: [row] });
-  await interaction.reply({ content: `âœ… Ticket crÃ©Ã©: ${ch}`, ephemeral: true });
+  await interaction.reply({ content: `✅ Ticket créé : ${ch}`, ephemeral: true });
 
-  const logCh = guild.channels.cache.find(c => c.name === (config.logChannelName || 'ðŸ“â”ƒlogs'));
-  if (logCh && logCh.isTextBased()) logCh.send(`ðŸŽ« Ticket ouvert par ${user.tag} -> ${ch}`).catch(() => {});
+  const logCh = guild.channels.cache.find(c => c.name.includes('logs'));
+  if (logCh && logCh.isTextBased()) logCh.send(`🎫 Ticket ouvert par ${user.tag} -> ${ch}`).catch(() => {});
 }
 
 async function handleTicketClaim(interaction) {
@@ -985,17 +985,17 @@ async function handleTicketClaim(interaction) {
 async function handleTicketClose(interaction) {
   const ch = interaction.channel;
   if (!ch || !ch.name.startsWith('ticket-')) {
-    return interaction.reply({ content: 'Ce bouton doit Ãªtre utilisÃ© dans un ticket.', ephemeral: true });
+    return interaction.reply({ content: 'Ce bouton doit être utilisé dans un ticket.', ephemeral: true });
   }
   const isStaff = interaction.memberPermissions?.has(PermissionFlagsBits.ManageChannels) ||
     interaction.member.roles.cache.some(r => r.name.includes('Gérance') || r.name.includes('Grand Gérant') || r.name.includes('Gérant') || r.name.includes('Ticket Staff') || r.name.includes('Patron'));
   if (!isStaff) {
     return interaction.reply({ content: 'Seul le staff peut fermer ce ticket.', ephemeral: true });
   }
-  await interaction.reply({ content: 'ðŸ”’ Fermeture du ticket dans 3 secondes...' });
-  const logCh = interaction.guild.channels.cache.find(c => c.name === (config.logChannelName || 'ðŸ“â”ƒlogs'));
-  if (logCh && logCh.isTextBased()) logCh.send(`ðŸ”’ Ticket fermÃ©: ${ch.name} par ${interaction.user.tag}`).catch(() => {});
-  setTimeout(() => ch.delete('Ticket fermÃ©').catch(() => {}), 3000);
+  await interaction.reply({ content: '🔒 Fermeture du ticket dans 3 secondes...' });
+  const logCh = interaction.guild.channels.cache.find(c => c.name.includes('logs'));
+  if (logCh && logCh.isTextBased()) logCh.send(`🔒 Ticket fermé : ${ch.name} par ${interaction.user.tag}`).catch(() => {});
+  setTimeout(() => ch.delete('Ticket fermé').catch(() => {}), 3000);
 }
 
 // -------------------- PREFIX COMMANDS --------------------
