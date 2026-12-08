@@ -978,7 +978,8 @@ async function handleTicketOpen(interaction) {
     new ButtonBuilder().setCustomId('ticket_close').setLabel('Fermer le ticket').setEmoji('🔒').setStyle(ButtonStyle.Danger)
   );
 
-  await ch.send({ content: `${user} <@&${roleIds.ticketstaff || roleIds.gerance || guild.roles.everyone.id}>`, embeds: [embed], components: [row] });
+  await ch.send({ content: `👋 Salut ${user}, bienvenue dans ton ticket. Décris ton problème ici, un membre du staff va te répondre.` });
+  await ch.send({ content: `<@&${roleIds.ticketstaff || roleIds.gerance || guild.roles.everyone.id}>`, embeds: [embed], components: [row] });
   await interaction.reply({ content: `✅ Ticket créé : ${ch}`, ephemeral: true });
 
   const logCh = guild.channels.cache.find(c => c.name.includes('logs'));
