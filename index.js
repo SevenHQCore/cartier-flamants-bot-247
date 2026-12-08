@@ -652,6 +652,37 @@ const client = new Client({
 
 
 
+const repliedTicketMessages = new Set();
+
+async function pollTicketAutoReplies() {
+  try {
+    const guild = await resolveGuild(client).catch(() => null);
+    if (!guild) return;
+    const channels = guild.channels.cache.filter(c => c.isTextBased() && c.name && c.name.startsWith('ticket-') && !c.name.startsWith('pris-'));
+    for (const [, ch] of channels) {
+      let messages;
+      try { messages = await ch.messages.fetch({ limit: 10 }); } catch { continue; }
+      const sorted = [...messages.values()].sort((a,b) => a.createdTimestamp - b.createdTimestamp);
+      const last = sorted[sorted.length - 1];
+      if (!last || last.author.bot) continue;
+      if (repliedTicketMessages.has(last.id)) continue;
+
+      const member = last.member || await guild.members.fetch(last.author.id).catch(() => null);
+      const isStaffMsg = member && (member.permissions?.has(PermissionFlagsBits.ManageChannels) || member.roles?.cache?.some(r => r.name.includes('Gérance') || r.name.includes('Grand Gérant') || r.name.includes('Gérant') || r.name.includes('Ticket Staff') || r.name.includes('Patron')));
+      if (isStaffMsg) { repliedTicketMessages.add(last.id); continue; }
+
+      const roleIds = buildRoleIdMap(guild);
+      const staffMention = roleIds.ticketstaff ? `<@&${roleIds.ticketstaff}>` : (roleIds.gerance ? `<@&${roleIds.gerance}>` : 'le staff');
+      await last.reply({
+        content: `👋 Merci pour ton message. Je suis le bot du support. Un membre du staff va prendre en charge ton ticket dès que possible (${staffMention}).\nEn attendant, donne un maximum de détails (ID, problème, preuves).`
+      }).catch(() => {});
+      repliedTicketMessages.add(last.id);
+    }
+  } catch (e) {
+    // silencieux
+  }
+}
+
 client.once('ready', async () => {
   log(`ConnectÃ© en tant que ${client.user.tag}`);
   client.user.setPresence({
