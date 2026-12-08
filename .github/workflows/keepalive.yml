@@ -46,6 +46,10 @@ jobs:
           END=$((SECONDS + 20400))
           while [ "$SECONDS" -lt "$END" ]; do
             if ! kill -0 "$BOT_PID" 2>/dev/null; then
+              if grep -q "TokenInvalid\|An invalid token was provided" /tmp/bot.log 2>/dev/null; then
+                echo "[$(date -u)] Token Discord invalide. Mise à jour du secret DISCORD_TOKEN requise."
+                exit 1
+              fi
               echo "[$(date -u)] Bot tombé, relance..."
               node index.js >> /tmp/bot.log 2>&1 &
               BOT_PID=$!
@@ -53,7 +57,6 @@ jobs:
             if [ "$READY_SENT" -eq 0 ] && grep -q "Connecté en tant que" /tmp/bot.log 2>/dev/null; then
               READY=$(grep -o "Connecté en tant que.*" /tmp/bot.log | head -1)
               echo "[$(date -u)] $READY"
-              curl -fsS -d "$READY" "https://ntfy.sh/cartier-flamants-247-9f3k2x" >/dev/null 2>&1 || true
               READY_SENT=1
             fi
             sleep 30
