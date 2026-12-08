@@ -605,9 +605,7 @@ async function postEmbeds(guild, channelMap, roleIds) {
       )
       .setFooter({ text: `${SERVER_NAME} â€¢ Support` });
     const row = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId('ticket_open').setLabel('Ouvrir un ticket').setEmoji('🎫').setStyle(ButtonStyle.Primary),
-    new ButtonBuilder().setCustomId('ticket_claim').setLabel('Prendre en charge').setEmoji('🛠️').setStyle(ButtonStyle.Secondary),
-    new ButtonBuilder().setCustomId('ticket_close').setLabel('Fermer le ticket').setEmoji('🔒').setStyle(ButtonStyle.Danger),
+    new ButtonBuilder().setCustomId('ticket_open').setLabel('Ouvrir un ticket').setEmoji('🎫').setStyle(ButtonStyle.Primary)
   );
     await tickets.send({ embeds: [embed], components: [row] }).catch(() => {});
   }
