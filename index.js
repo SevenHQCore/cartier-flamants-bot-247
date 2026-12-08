@@ -924,10 +924,19 @@ function buildRoleIdMap(guild) {
   return map;
 }
 
+const ticketOpenLocks = new Set();
+
 async function handleTicketOpen(interaction) {
   const guild = interaction.guild;
   const user = interaction.user;
-  const existing = guild.channels.cache.find(c => c.name === `ticket-${user.username.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20)}` && c.parent && c.parent.name.includes('STAFF'));
+  const lockKey = guild.id + ':' + user.id;
+  if (ticketOpenLocks.has(lockKey)) {
+    return interaction.reply({ content: '⏳ Ticket déjà en cours de création...', ephemeral: true }).catch(() => {});
+  }
+  ticketOpenLocks.add(lockKey);
+  try {
+  const safeName = user.username.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20) || 'membre';
+  const existing = guild.channels.cache.find(c => c.name === `ticket-${safeName}` && c.parent && c.parent.name.includes('STAFF'));
   if (existing) {
     return interaction.reply({ content: `Tu as déjà un ticket : ${existing}`, ephemeral: true });
   }
@@ -942,7 +951,6 @@ async function handleTicketOpen(interaction) {
     if (roleIds[k]) overwrites.push({ id: roleIds[k], allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory] });
   }
 
-  const safeName = user.username.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20) || 'membre';
   const ch = await guild.channels.create({
     name: `ticket-${safeName}`,
     type: ChannelType.GuildText,
@@ -976,6 +984,9 @@ async function handleTicketOpen(interaction) {
   const logCh = guild.channels.cache.find(c => c.name.includes('logs'));
   if (logCh && logCh.isTextBased()) logCh.send(`🎫 Ticket ouvert par ${user.tag} -> ${ch}`).catch(() => {});
 }
+  } finally {
+    ticketOpenLocks.delete(lockKey);
+  }
 
 async function handleTicketClaim(interaction) {
   const ch = interaction.channel;
