@@ -983,10 +983,10 @@ async function handleTicketOpen(interaction) {
 
   const logCh = guild.channels.cache.find(c => c.name.includes('logs'));
   if (logCh && logCh.isTextBased()) logCh.send(`🎫 Ticket ouvert par ${user.tag} -> ${ch}`).catch(() => {});
-}
   } finally {
     ticketOpenLocks.delete(lockKey);
   }
+}
 
 async function handleTicketClaim(interaction) {
   const ch = interaction.channel;
