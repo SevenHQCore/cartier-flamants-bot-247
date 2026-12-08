@@ -106,14 +106,19 @@ function roleDefs() {
   return [
     { key: 'patron', name: 'ðŸ‘‘ | Patron Cartier', color: 0xd4af37, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.Administrator] },
     { key: 'souspatron', name: 'ðŸ’Ž | Sous-Patron', color: 0xffc857, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.Administrator] },
-    { key: 'gerance', name: 'ðŸ›¡ï¸ | GÃ©rance Staff', color: 0xe74c3c, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.KickMembers, PermissionFlagsBits.BanMembers, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.ManageRoles, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.DeafenMembers, PermissionFlagsBits.ManageNicknames, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+        { key: 'grandgerant', name: '💎 | Grand Gérant', color: 0xE67E22, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.KickMembers, PermissionFlagsBits.BanMembers, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.ManageRoles, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.DeafenMembers, PermissionFlagsBits.ManageNicknames, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { key: 'gerant', name: '💼 | Gérant', color: 0xF1C40F, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.KickMembers, PermissionFlagsBits.BanMembers, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.ManageRoles, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.DeafenMembers, PermissionFlagsBits.ManageNicknames, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+{ key: 'gerance', name: 'ðŸ›¡ï¸ | GÃ©rance Staff', color: 0xe74c3c, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.KickMembers, PermissionFlagsBits.BanMembers, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.ManageRoles, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.DeafenMembers, PermissionFlagsBits.ManageNicknames, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
     { key: 'dev', name: 'âš™ï¸ | DÃ©veloppeur', color: 0x3498db, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.ManageWebhooks, PermissionFlagsBits.EmbedLinks, PermissionFlagsBits.AttachFiles, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
     { key: 'ticketstaff', name: 'ðŸŽ« | Ticket Staff', color: 0xe67e22, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.ManageMessages, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
     { key: 'flamantroyal', name: 'ðŸ¦© | Flamant Royal', color: 0xff4fa3, hoist: true, mentionable: true, permissions: [] },
     { key: 'og', name: 'ðŸ”« | OG Cartier', color: 0xff2d8a, hoist: true, mentionable: true, permissions: [] },
     { key: 'grosbonnet', name: 'ðŸ’° | Gros Bonnet', color: 0xf1c40f, hoist: true, mentionable: true, permissions: [] },
     { key: 'soldat', name: 'ðŸŒ´ | Soldat Flamant', color: 0xff85c2, hoist: true, mentionable: false, permissions: [] },
-    { key: 'membre', name: 'ðŸ©· | Membre Cartier', color: 0xffb3d9, hoist: true, mentionable: false, permissions: [] },
+        { key: 'guetteur', name: '👁️ | Guetteur', color: 0x3498DB, hoist: true, mentionable: false, permissions: [] },
+    { key: 'charbonneur', name: '⛏️ | Charbonneur', color: 0x607D8B, hoist: true, mentionable: false, permissions: [] },
+    { key: 'jobeur', name: '🔧 | Jobeur', color: 0x95A5A6, hoist: true, mentionable: false, permissions: [] },
+{ key: 'membre', name: 'ðŸ©· | Membre Cartier', color: 0xffb3d9, hoist: true, mentionable: false, permissions: [] },
     { key: 'allies', name: 'ðŸ¤ | AlliÃ©s', color: 0x2ecc71, hoist: true, mentionable: false, permissions: [] },
     { key: 'whitelist', name: 'âœ… | Whitelist', color: 0x57f287, hoist: false, mentionable: false, permissions: [] },
     { key: 'citoyen', name: 'ðŸŽ­ | Citoyen', color: 0x95a5a6, hoist: false, mentionable: false, permissions: [] },
@@ -136,6 +141,8 @@ function channelStructure(roleIds, everyoneId) {
   const staffOnly = [
     { id: E, deny: [PermissionFlagsBits.ViewChannel] },
     { id: R.gerance, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory] },
+    { id: R.grandgerant, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory] },
+    { id: R.gerant, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory] },
     { id: R.dev, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory] },
     { id: R.patron, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory] },
     { id: R.souspatron, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory] },
@@ -144,6 +151,9 @@ function channelStructure(roleIds, everyoneId) {
   const cartelOnly = [
     { id: E, deny: [PermissionFlagsBits.ViewChannel] },
     { id: R.membre, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { id: R.guetteur, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { id: R.charbonneur, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { id: R.jobeur, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
     { id: R.soldat, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
     { id: R.grosbonnet, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
     { id: R.og, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
@@ -151,6 +161,8 @@ function channelStructure(roleIds, everyoneId) {
     { id: R.souspatron, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
     { id: R.patron, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
     { id: R.gerance, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { id: R.grandgerant, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { id: R.gerant, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
   ];
   const highCartelOnly = [
     { id: E, deny: [PermissionFlagsBits.ViewChannel] },
@@ -160,6 +172,8 @@ function channelStructure(roleIds, everyoneId) {
     { id: R.souspatron, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
     { id: R.patron, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
     { id: R.gerance, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory] },
+    { id: R.grandgerant, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { id: R.gerant, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
   ];
 
   return [
@@ -841,7 +855,7 @@ async function handleSlash(interaction) {
   }
 
   if (name === 'wl') {
-    const isStaff = isAdmin || interaction.member.roles.cache.some(r => r.name.includes('GÃ©rance') || r.name.includes('Ticket Staff'));
+    const isStaff = isAdmin || interaction.member.roles.cache.some(r => r.name.includes('Gérance') || r.name.includes('Grand Gérant') || r.name.includes('Gérant') || r.name.includes('Ticket Staff'));
     if (!isStaff) return interaction.reply({ content: 'RÃ©servÃ© staff.', ephemeral: true });
     const user = interaction.options.getUser('membre', true);
     const member = await interaction.guild.members.fetch(user.id);
@@ -936,7 +950,7 @@ async function handleTicketClose(interaction) {
     return interaction.reply({ content: 'Ce bouton doit Ãªtre utilisÃ© dans un ticket.', ephemeral: true });
   }
   const isStaff = interaction.memberPermissions?.has(PermissionFlagsBits.ManageChannels) ||
-    interaction.member.roles.cache.some(r => r.name.includes('GÃ©rance') || r.name.includes('Ticket Staff') || r.name.includes('Patron'));
+    interaction.member.roles.cache.some(r => r.name.includes('Gérance') || r.name.includes('Grand Gérant') || r.name.includes('Gérant') || r.name.includes('Ticket Staff') || r.name.includes('Patron'));
   if (!isStaff) {
     return interaction.reply({ content: 'Seul le staff peut fermer ce ticket.', ephemeral: true });
   }
@@ -956,7 +970,7 @@ client.on('messageCreate', async (message) => {
     const args = content.slice(1).split(/\s+/);
     const cmd = (args.shift() || '').toLowerCase();
     const isAdmin = message.member.permissions.has(PermissionFlagsBits.Administrator) || message.author.id === OWNER_ID;
-    const isStaff = isAdmin || message.member.roles.cache.some(r => r.name.includes('GÃ©rance') || r.name.includes('Ticket Staff'));
+    const isStaff = isAdmin || message.member.roles.cache.some(r => r.name.includes('Gérance') || r.name.includes('Grand Gérant') || r.name.includes('Gérant') || r.name.includes('Ticket Staff'));
 
     if (cmd === 'ping') {
       return message.reply(`ðŸ¦© Cartier bot en ligne. Latence: ${client.ws.ping}ms`);
