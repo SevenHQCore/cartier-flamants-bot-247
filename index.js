@@ -605,9 +605,10 @@ async function postEmbeds(guild, channelMap, roleIds) {
       )
       .setFooter({ text: `${SERVER_NAME} â€¢ Support` });
     const row = new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId('ticket_open').setLabel('Ouvrir un ticket').setEmoji('ðŸŽ«').setStyle(ButtonStyle.Primary),
-      new ButtonBuilder().setCustomId('ticket_close').setLabel('Fermer le ticket').setEmoji('ðŸ”’').setStyle(ButtonStyle.Danger),
-    );
+    new ButtonBuilder().setCustomId('ticket_open').setLabel('Ouvrir un ticket').setEmoji('🎫').setStyle(ButtonStyle.Primary),
+    new ButtonBuilder().setCustomId('ticket_claim').setLabel('Prendre en charge').setEmoji('🛠️').setStyle(ButtonStyle.Secondary),
+    new ButtonBuilder().setCustomId('ticket_close').setLabel('Fermer le ticket').setEmoji('🔒').setStyle(ButtonStyle.Danger),
+  );
     await tickets.send({ embeds: [embed], components: [row] }).catch(() => {});
   }
 
@@ -933,7 +934,8 @@ async function handleTicketOpen(interaction) {
     .setTimestamp();
 
   const row = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId('ticket_close').setLabel('Fermer le ticket').setEmoji('ðŸ”’').setStyle(ButtonStyle.Danger)
+    new ButtonBuilder().setCustomId('ticket_claim').setLabel('Prendre en charge').setEmoji('🛠️').setStyle(ButtonStyle.Success),
+    new ButtonBuilder().setCustomId('ticket_close').setLabel('Fermer le ticket').setEmoji('🔒').setStyle(ButtonStyle.Danger)
   );
 
   await ch.send({ content: `${user} <@&${roleIds.ticketstaff || roleIds.gerance || guild.roles.everyone.id}>`, embeds: [embed], components: [row] });
@@ -941,6 +943,45 @@ async function handleTicketOpen(interaction) {
 
   const logCh = guild.channels.cache.find(c => c.name === (config.logChannelName || 'ðŸ“â”ƒlogs'));
   if (logCh && logCh.isTextBased()) logCh.send(`ðŸŽ« Ticket ouvert par ${user.tag} -> ${ch}`).catch(() => {});
+}
+
+async function handleTicketClaim(interaction) {
+  const ch = interaction.channel;
+  if (!ch || !ch.name.startsWith('ticket-')) {
+    return interaction.reply({ content: 'Ce bouton doit être utilisé dans un ticket.', ephemeral: true });
+  }
+  const isStaff = interaction.memberPermissions?.has(PermissionFlagsBits.ManageChannels) ||
+    interaction.member.roles.cache.some(r => r.name.includes('Gérance') || r.name.includes('Grand Gérant') || r.name.includes('Gérant') || r.name.includes('Ticket Staff') || r.name.includes('Patron'));
+  if (!isStaff) {
+    return interaction.reply({ content: 'Seul le staff peut prendre en charge ce ticket.', ephemeral: true });
+  }
+
+  const claimedBy = interaction.user;
+  const embed = new EmbedBuilder()
+    .setColor(THEME.green)
+    .setTitle('🛠️ Ticket pris en charge')
+    .setDescription(`Ce ticket est pris en charge par ${claimedBy}.`)
+    .setTimestamp();
+
+  const row = new ActionRowBuilder().addComponents(
+    new ButtonBuilder().setCustomId('ticket_claim').setLabel(`Pris en charge par ${claimedBy.username}`).setEmoji('✅').setStyle(ButtonStyle.Secondary).setDisabled(true),
+    new ButtonBuilder().setCustomId('ticket_close').setLabel('Fermer le ticket').setEmoji('🔒').setStyle(ButtonStyle.Danger)
+  );
+
+  try {
+    await interaction.update({ components: [row] });
+    await ch.send({ embeds: [embed] });
+  } catch {
+    await interaction.reply({ embeds: [embed] }).catch(() => {});
+  }
+
+  try {
+    const base = ch.name.replace(/^ticket-/, '').replace(/^pris-/, '').slice(0, 20);
+    if (!ch.name.startsWith('pris-')) await ch.setName(`pris-${base}`).catch(() => {});
+  } catch {}
+
+  const logCh = interaction.guild.channels.cache.find(c => c.name.includes('logs'));
+  if (logCh && logCh.isTextBased()) logCh.send(`🛠️ Ticket ${ch.name} pris en charge par ${claimedBy.tag}`).catch(() => {});
 }
 
 async function handleTicketClose(interaction) {
