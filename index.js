@@ -1,4 +1,4 @@
-/**
+﻿/**
  * CARTIER LES FLAMANTS - Setup complet serveur Discord FiveM + Bot
  * 
  * Installation:
@@ -6,16 +6,16 @@
  *   2. Ouvrir un terminal dans ce dossier
  *   3. npm install
  *   4. Remplir config.json (token, guildId, clientId, ownerId)
- *   5. npm run setup   -> crée les rôles/salons/embeds
+ *   5. npm run setup   -> crÃ©e les rÃ´les/salons/embeds
  *   6. npm start       -> lance le bot (welcome, tickets, commandes)
  *
- * Prérequis bot Discord Developer Portal:
- *   - Créer une application: https://discord.com/developers/applications
+ * PrÃ©requis bot Discord Developer Portal:
+ *   - CrÃ©er une application: https://discord.com/developers/applications
  *   - Bot -> Reset Token -> copier dans config.json
  *   - Bot -> activer MESSAGE CONTENT INTENT + SERVER MEMBERS INTENT
  *   - OAuth2 -> URL Generator -> scopes: bot, applications.commands
- *   - Permissions bot: Administrator (ou gérer rôles/salons/messages)
- *   - Inviter le bot sur le serveur avec l'URL générée
+ *   - Permissions bot: Administrator (ou gÃ©rer rÃ´les/salons/messages)
+ *   - Inviter le bot sur le serveur avec l'URL gÃ©nÃ©rÃ©e
  */
 
 const {
@@ -75,7 +75,7 @@ function assertConfig() {
   const missing = [];
   if (!TOKEN || TOKEN.includes('MET_TON')) missing.push('token');
   if (missing.length) {
-    console.error('Config incomplète. Remplis config.json: ' + missing.join(', '));
+    console.error('Config incomplÃ¨te. Remplis config.json: ' + missing.join(', '));
     process.exit(1);
   }
 }
@@ -89,7 +89,7 @@ async function resolveGuild(client) {
     }
     if (guilds.length === 1) {
       gid = guilds[0].id;
-      log(`Guild auto-détecté: ${guilds[0].name} (${gid})`);
+      log(`Guild auto-dÃ©tectÃ©: ${guilds[0].name} (${gid})`);
     } else {
       log('Le bot est sur plusieurs serveurs:');
       guilds.forEach(g => log(` - ${g.name} (${g.id})`));
@@ -104,21 +104,21 @@ async function resolveGuild(client) {
 // -------------------- ROLE DEFINITIONS --------------------
 function roleDefs() {
   return [
-    { key: 'patron', name: '👑 | Patron Cartier', color: 0xd4af37, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.Administrator] },
-    { key: 'souspatron', name: '💎 | Sous-Patron', color: 0xffc857, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.Administrator] },
-    { key: 'gerance', name: '🛡️ | Gérance Staff', color: 0xe74c3c, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.KickMembers, PermissionFlagsBits.BanMembers, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.ManageRoles, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.DeafenMembers, PermissionFlagsBits.ManageNicknames, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
-    { key: 'dev', name: '⚙️ | Développeur', color: 0x3498db, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.ManageWebhooks, PermissionFlagsBits.EmbedLinks, PermissionFlagsBits.AttachFiles, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
-    { key: 'ticketstaff', name: '🎫 | Ticket Staff', color: 0xe67e22, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.ManageMessages, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
-    { key: 'flamantroyal', name: '🦩 | Flamant Royal', color: 0xff4fa3, hoist: true, mentionable: true, permissions: [] },
-    { key: 'og', name: '🔫 | OG Cartier', color: 0xff2d8a, hoist: true, mentionable: true, permissions: [] },
-    { key: 'grosbonnet', name: '💰 | Gros Bonnet', color: 0xf1c40f, hoist: true, mentionable: true, permissions: [] },
-    { key: 'soldat', name: '🌴 | Soldat Flamant', color: 0xff85c2, hoist: true, mentionable: false, permissions: [] },
-    { key: 'membre', name: '🩷 | Membre Cartier', color: 0xffb3d9, hoist: true, mentionable: false, permissions: [] },
-    { key: 'allies', name: '🤝 | Alliés', color: 0x2ecc71, hoist: true, mentionable: false, permissions: [] },
-    { key: 'whitelist', name: '✅ | Whitelist', color: 0x57f287, hoist: false, mentionable: false, permissions: [] },
-    { key: 'citoyen', name: '🎭 | Citoyen', color: 0x95a5a6, hoist: false, mentionable: false, permissions: [] },
-    { key: 'bots', name: '🤖 | Bots', color: 0x7289da, hoist: false, mentionable: false, permissions: [] },
-    { key: 'muted', name: '🔇 | Muted', color: 0x4a4a4a, hoist: false, mentionable: false, permissions: [] },
+    { key: 'patron', name: 'ðŸ‘‘ | Patron Cartier', color: 0xd4af37, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.Administrator] },
+    { key: 'souspatron', name: 'ðŸ’Ž | Sous-Patron', color: 0xffc857, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.Administrator] },
+    { key: 'gerance', name: 'ðŸ›¡ï¸ | GÃ©rance Staff', color: 0xe74c3c, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.KickMembers, PermissionFlagsBits.BanMembers, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.ManageRoles, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.DeafenMembers, PermissionFlagsBits.ManageNicknames, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { key: 'dev', name: 'âš™ï¸ | DÃ©veloppeur', color: 0x3498db, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.ManageWebhooks, PermissionFlagsBits.EmbedLinks, PermissionFlagsBits.AttachFiles, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { key: 'ticketstaff', name: 'ðŸŽ« | Ticket Staff', color: 0xe67e22, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.ManageMessages, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { key: 'flamantroyal', name: 'ðŸ¦© | Flamant Royal', color: 0xff4fa3, hoist: true, mentionable: true, permissions: [] },
+    { key: 'og', name: 'ðŸ”« | OG Cartier', color: 0xff2d8a, hoist: true, mentionable: true, permissions: [] },
+    { key: 'grosbonnet', name: 'ðŸ’° | Gros Bonnet', color: 0xf1c40f, hoist: true, mentionable: true, permissions: [] },
+    { key: 'soldat', name: 'ðŸŒ´ | Soldat Flamant', color: 0xff85c2, hoist: true, mentionable: false, permissions: [] },
+    { key: 'membre', name: 'ðŸ©· | Membre Cartier', color: 0xffb3d9, hoist: true, mentionable: false, permissions: [] },
+    { key: 'allies', name: 'ðŸ¤ | AlliÃ©s', color: 0x2ecc71, hoist: true, mentionable: false, permissions: [] },
+    { key: 'whitelist', name: 'âœ… | Whitelist', color: 0x57f287, hoist: false, mentionable: false, permissions: [] },
+    { key: 'citoyen', name: 'ðŸŽ­ | Citoyen', color: 0x95a5a6, hoist: false, mentionable: false, permissions: [] },
+    { key: 'bots', name: 'ðŸ¤– | Bots', color: 0x7289da, hoist: false, mentionable: false, permissions: [] },
+    { key: 'muted', name: 'ðŸ”‡ | Muted', color: 0x4a4a4a, hoist: false, mentionable: false, permissions: [] },
   ];
 }
 
@@ -164,85 +164,85 @@ function channelStructure(roleIds, everyoneId) {
 
   return [
     {
-      category: '════『 🦩 BIENVENUE 』════',
+      category: 'â•â•â•â•ã€Ž ðŸ¦© BIENVENUE ã€â•â•â•â•',
       channels: [
-        { name: '👋┃bienvenue', type: ChannelType.GuildText, overwrites: publicRead },
-        { name: '📜┃règlement', type: ChannelType.GuildText, overwrites: publicRead },
-        { name: '📢┃annonces', type: ChannelType.GuildText, overwrites: publicRead },
-        { name: '🎉┃giveaways', type: ChannelType.GuildText, overwrites: publicRead },
-        { name: '🎭┃obtenir-rôles', type: ChannelType.GuildText, overwrites: publicRead },
-        { name: '🔗┃liens-utiles', type: ChannelType.GuildText, overwrites: publicRead },
+        { name: 'ðŸ‘‹â”ƒbienvenue', type: ChannelType.GuildText, overwrites: publicRead },
+        { name: 'ðŸ“œâ”ƒrÃ¨glement', type: ChannelType.GuildText, overwrites: publicRead },
+        { name: 'ðŸ“¢â”ƒannonces', type: ChannelType.GuildText, overwrites: publicRead },
+        { name: 'ðŸŽ‰â”ƒgiveaways', type: ChannelType.GuildText, overwrites: publicRead },
+        { name: 'ðŸŽ­â”ƒobtenir-rÃ´les', type: ChannelType.GuildText, overwrites: publicRead },
+        { name: 'ðŸ”—â”ƒliens-utiles', type: ChannelType.GuildText, overwrites: publicRead },
       ],
     },
     {
-      category: '════『 🌴 FIVEM 』════',
+      category: 'â•â•â•â•ã€Ž ðŸŒ´ FIVEM ã€â•â•â•â•',
       channels: [
-        { name: '🔌┃connexion-fivem', type: ChannelType.GuildText, overwrites: publicRead },
-        { name: '📋┃whitelist', type: ChannelType.GuildText, overwrites: [
+        { name: 'ðŸ”Œâ”ƒconnexion-fivem', type: ChannelType.GuildText, overwrites: publicRead },
+        { name: 'ðŸ“‹â”ƒwhitelist', type: ChannelType.GuildText, overwrites: [
           { id: E, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.ReadMessageHistory], deny: [PermissionFlagsBits.SendMessages] },
         ] },
-        { name: '📝┃règlement-rp', type: ChannelType.GuildText, overwrites: publicRead },
-        { name: '🗺┃lore-cartier', type: ChannelType.GuildText, overwrites: publicRead },
-        { name: '📸┃screens-clips', type: ChannelType.GuildText, overwrites: publicText },
-        { name: '💡┃suggestions', type: ChannelType.GuildText, overwrites: publicText },
+        { name: 'ðŸ“â”ƒrÃ¨glement-rp', type: ChannelType.GuildText, overwrites: publicRead },
+        { name: 'ðŸ—ºâ”ƒlore-cartier', type: ChannelType.GuildText, overwrites: publicRead },
+        { name: 'ðŸ“¸â”ƒscreens-clips', type: ChannelType.GuildText, overwrites: publicText },
+        { name: 'ðŸ’¡â”ƒsuggestions', type: ChannelType.GuildText, overwrites: publicText },
       ],
     },
     {
-      category: '════『 💬 COMMUNAUTÉ 』════',
+      category: 'â•â•â•â•ã€Ž ðŸ’¬ COMMUNAUTÃ‰ ã€â•â•â•â•',
       channels: [
-        { name: '💬┃général', type: ChannelType.GuildText, overwrites: publicText },
-        { name: '🤖┃commandes-bot', type: ChannelType.GuildText, overwrites: publicText },
-        { name: '🖼┃media', type: ChannelType.GuildText, overwrites: publicText },
-        { name: '🎵┃musique', type: ChannelType.GuildText, overwrites: publicText },
+        { name: 'ðŸ’¬â”ƒgÃ©nÃ©ral', type: ChannelType.GuildText, overwrites: publicText },
+        { name: 'ðŸ¤–â”ƒcommandes-bot', type: ChannelType.GuildText, overwrites: publicText },
+        { name: 'ðŸ–¼â”ƒmedia', type: ChannelType.GuildText, overwrites: publicText },
+        { name: 'ðŸŽµâ”ƒmusique', type: ChannelType.GuildText, overwrites: publicText },
       ],
     },
     {
-      category: '════『 🦩 CARTIER PRIVÉ 』════',
+      category: 'â•â•â•â•ã€Ž ðŸ¦© CARTIER PRIVÃ‰ ã€â•â•â•â•',
       overwrites: cartelOnly,
       channels: [
-        { name: '🦩┃cartier-chat', type: ChannelType.GuildText, overwrites: cartelOnly },
-        { name: '📦┃stocks-matos', type: ChannelType.GuildText, overwrites: cartelOnly },
-        { name: '🌿┃récolte-traitement', type: ChannelType.GuildText, overwrites: cartelOnly },
-        { name: '💰┃ventes-compta', type: ChannelType.GuildText, overwrites: cartelOnly },
-        { name: '🗓┃planning-op', type: ChannelType.GuildText, overwrites: cartelOnly },
-        { name: '📸┃preuves-op', type: ChannelType.GuildText, overwrites: cartelOnly },
+        { name: 'ðŸ¦©â”ƒcartier-chat', type: ChannelType.GuildText, overwrites: cartelOnly },
+        { name: 'ðŸ“¦â”ƒstocks-matos', type: ChannelType.GuildText, overwrites: cartelOnly },
+        { name: 'ðŸŒ¿â”ƒrÃ©colte-traitement', type: ChannelType.GuildText, overwrites: cartelOnly },
+        { name: 'ðŸ’°â”ƒventes-compta', type: ChannelType.GuildText, overwrites: cartelOnly },
+        { name: 'ðŸ—“â”ƒplanning-op', type: ChannelType.GuildText, overwrites: cartelOnly },
+        { name: 'ðŸ“¸â”ƒpreuves-op', type: ChannelType.GuildText, overwrites: cartelOnly },
       ],
     },
     {
-      category: '════『 🔫 HAUT CARTIER 』════',
+      category: 'â•â•â•â•ã€Ž ðŸ”« HAUT CARTIER ã€â•â•â•â•',
       overwrites: highCartelOnly,
       channels: [
-        { name: '🔫┃haut-commandement', type: ChannelType.GuildText, overwrites: highCartelOnly },
-        { name: '🧾┃dossiers-rp', type: ChannelType.GuildText, overwrites: highCartelOnly },
-        { name: '🤝┃diplomatie', type: ChannelType.GuildText, overwrites: highCartelOnly },
+        { name: 'ðŸ”«â”ƒhaut-commandement', type: ChannelType.GuildText, overwrites: highCartelOnly },
+        { name: 'ðŸ§¾â”ƒdossiers-rp', type: ChannelType.GuildText, overwrites: highCartelOnly },
+        { name: 'ðŸ¤â”ƒdiplomatie', type: ChannelType.GuildText, overwrites: highCartelOnly },
       ],
     },
     {
-      category: '════『 🎙 VOCAL 』════',
+      category: 'â•â•â•â•ã€Ž ðŸŽ™ VOCAL ã€â•â•â•â•',
       channels: [
-        { name: '🔊┃Général', type: ChannelType.GuildVoice },
-        { name: '🦩┃Cartier Lounge', type: ChannelType.GuildVoice, overwrites: cartelOnly },
-        { name: '🔫┃Réunion OP', type: ChannelType.GuildVoice, overwrites: cartelOnly },
-        { name: '👑┃Haut Commandement', type: ChannelType.GuildVoice, overwrites: highCartelOnly },
-        { name: '🎵┃Musique', type: ChannelType.GuildVoice },
-        { name: '💤┃AFK', type: ChannelType.GuildVoice },
+        { name: 'ðŸ”Šâ”ƒGÃ©nÃ©ral', type: ChannelType.GuildVoice },
+        { name: 'ðŸ¦©â”ƒCartier Lounge', type: ChannelType.GuildVoice, overwrites: cartelOnly },
+        { name: 'ðŸ”«â”ƒRÃ©union OP', type: ChannelType.GuildVoice, overwrites: cartelOnly },
+        { name: 'ðŸ‘‘â”ƒHaut Commandement', type: ChannelType.GuildVoice, overwrites: highCartelOnly },
+        { name: 'ðŸŽµâ”ƒMusique', type: ChannelType.GuildVoice },
+        { name: 'ðŸ’¤â”ƒAFK', type: ChannelType.GuildVoice },
       ],
     },
     {
-      category: '════『 🛡 STAFF 』════',
+      category: 'â•â•â•â•ã€Ž ðŸ›¡ STAFF ã€â•â•â•â•',
       overwrites: staffOnly,
       channels: [
-        { name: '📌┃staff-chat', type: ChannelType.GuildText, overwrites: staffOnly },
-        { name: '🎫┃tickets', type: ChannelType.GuildText, overwrites: [
+        { name: 'ðŸ“Œâ”ƒstaff-chat', type: ChannelType.GuildText, overwrites: staffOnly },
+        { name: 'ðŸŽ«â”ƒtickets', type: ChannelType.GuildText, overwrites: [
           { id: E, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.ReadMessageHistory], deny: [PermissionFlagsBits.SendMessages] },
           { id: R.gerance, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages] },
           { id: R.ticketstaff, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages] },
           { id: R.patron, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages] },
           { id: R.souspatron, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages] },
         ] },
-        { name: '📁┃logs', type: ChannelType.GuildText, overwrites: staffOnly },
-        { name: '📝┃dossiers-staff', type: ChannelType.GuildText, overwrites: staffOnly },
-        { name: '🚨┃reports', type: ChannelType.GuildText, overwrites: staffOnly },
+        { name: 'ðŸ“â”ƒlogs', type: ChannelType.GuildText, overwrites: staffOnly },
+        { name: 'ðŸ“â”ƒdossiers-staff', type: ChannelType.GuildText, overwrites: staffOnly },
+        { name: 'ðŸš¨â”ƒreports', type: ChannelType.GuildText, overwrites: staffOnly },
       ],
     },
   ];
@@ -253,7 +253,7 @@ async function setupGuild(guild) {
   log(`Setup du serveur: ${guild.name} (${guild.id})`);
 
   // 1) Roles
-  log('Création des rôles...');
+  log('CrÃ©ation des rÃ´les...');
   const roleIds = {};
   const defs = roleDefs().reverse(); // create from lowest to highest so position ends up right
   // But Discord positions are tricky; easier create in order then set positions.
@@ -272,10 +272,10 @@ async function setupGuild(guild) {
         permissions: def.permissions,
         reason: 'Setup Cartier Les Flamants',
       });
-      log(`  + Rôle créé: ${def.name}`);
+      log(`  + RÃ´le crÃ©Ã©: ${def.name}`);
       await sleep(350);
     } else {
-      log(`  = Rôle existe: ${def.name}`);
+      log(`  = RÃ´le existe: ${def.name}`);
     }
     roleIds[def.key] = role.id;
   }
@@ -289,9 +289,9 @@ async function setupGuild(guild) {
       if (role) posUpdates.push({ role: role.id, position: pos-- });
     }
     await guild.roles.setPositions(posUpdates);
-    log('  Positions des rôles mises à jour.');
+    log('  Positions des rÃ´les mises Ã  jour.');
   } catch (e) {
-    log('  Positions rôles: ignoré (permissions/hiérarchie). ' + e.message);
+    log('  Positions rÃ´les: ignorÃ© (permissions/hiÃ©rarchie). ' + e.message);
   }
 
   // Ensure muted role denies sending
@@ -311,14 +311,14 @@ async function setupGuild(guild) {
         } catch (_) {}
       };
       guild.channels.cache.forEach(ch => { if (ch.isTextBased() || ch.isVoiceBased()) applyMuted(ch); });
-      log('  Permissions Muted appliquées (best effort).');
+      log('  Permissions Muted appliquÃ©es (best effort).');
     }
   } catch (e) {
     log('  Muted perms: ' + e.message);
   }
 
   // 2) Channels
-  log('Création des catégories et salons...');
+  log('CrÃ©ation des catÃ©gories et salons...');
   const everyoneId = guild.roles.everyone.id;
   const structure = channelStructure(roleIds, everyoneId);
   const channelMap = {};
@@ -332,10 +332,10 @@ async function setupGuild(guild) {
         permissionOverwrites: section.overwrites || [],
         reason: 'Setup Cartier Les Flamants',
       });
-      log(`  + Catégorie: ${section.category}`);
+      log(`  + CatÃ©gorie: ${section.category}`);
       await sleep(400);
     } else {
-      log(`  = Catégorie existe: ${section.category}`);
+      log(`  = CatÃ©gorie existe: ${section.category}`);
     }
 
     for (const chDef of section.channels) {
@@ -350,8 +350,8 @@ async function setupGuild(guild) {
             reason: 'Setup Cartier Les Flamants',
           });
         } catch (permErr) {
-          // Permission refusée sur les overwrites: on crée le salon sans overwrites puis on réessaie les permissions.
-          log(`    ! Overwrites refusés pour ${chDef.name}, création sans permissions...`);
+          // Permission refusÃ©e sur les overwrites: on crÃ©e le salon sans overwrites puis on rÃ©essaie les permissions.
+          log(`    ! Overwrites refusÃ©s pour ${chDef.name}, crÃ©ation sans permissions...`);
           ch = await guild.channels.create({
             name: chDef.name,
             type: chDef.type,
@@ -387,58 +387,58 @@ async function setupGuild(guild) {
     await guild.setName(SERVER_NAME).catch(() => {});
   } catch (_) {}
 
-  log('✅ Setup terminé.');
+  log('âœ… Setup terminÃ©.');
   return { roleIds, channelMap };
 }
 
 async function postEmbeds(guild, channelMap, roleIds) {
   const find = (name) => channelMap[name] || guild.channels.cache.find(c => c.name === name);
 
-  // Règlement
-  const reglement = find('📜┃règlement');
+  // RÃ¨glement
+  const reglement = find('ðŸ“œâ”ƒrÃ¨glement');
   if (reglement && reglement.isTextBased()) {
     const embed = new EmbedBuilder()
       .setColor(THEME.pink)
-      .setTitle('🦩 RÈGLEMENT OFFICIEL — CARTIER LES FLAMANTS')
+      .setTitle('ðŸ¦© RÃˆGLEMENT OFFICIEL â€” CARTIER LES FLAMANTS')
       .setThumbnail(BANNER)
       .setDescription(
         `Bienvenue sur **${SERVER_NAME}**.\n` +
-        `Ici on respecte le luxe, la loyauté et le quartier.\n\n` +
+        `Ici on respecte le luxe, la loyautÃ© et le quartier.\n\n` +
         `**1. Respect absolu**\n` +
-        `Aucune insulte gratuite, harcèlement, racisme, homophobie ou propos haineux.\n\n` +
+        `Aucune insulte gratuite, harcÃ¨lement, racisme, homophobie ou propos haineux.\n\n` +
         `**2. Pas de spam / flood**\n` +
         `Pas de spam, pas de pub MP, pas de mention abusive.\n\n` +
         `**3. Contenu**\n` +
         `Pas de NSFW, pas de contenu gore, pas de dox.\n\n` +
         `**4. Staff**\n` +
-        `Les décisions du staff sont finales. Ouvre un ticket pour toute réclamation.\n\n` +
+        `Les dÃ©cisions du staff sont finales. Ouvre un ticket pour toute rÃ©clamation.\n\n` +
         `**5. RP / FiveM**\n` +
-        `Respecte le règlement RP. Pas de cheat, pas de mod menu, pas de troll HRP en scène.\n\n` +
-        `**6. Identité Cartier**\n` +
-        `Loyauté, discrétion, mentalité. On représente le cartel proprement.\n\n` +
-        `**Sanctions:** avertissement → mute → kick → ban (selon gravité).`
+        `Respecte le rÃ¨glement RP. Pas de cheat, pas de mod menu, pas de troll HRP en scÃ¨ne.\n\n` +
+        `**6. IdentitÃ© Cartier**\n` +
+        `LoyautÃ©, discrÃ©tion, mentalitÃ©. On reprÃ©sente le cartel proprement.\n\n` +
+        `**Sanctions:** avertissement â†’ mute â†’ kick â†’ ban (selon gravitÃ©).`
       )
       .setImage('https://i.imgur.com/8QfQ0yM.png')
-      .setFooter({ text: `${SERVER_NAME} • Le rose, l'or, le pouvoir.` })
+      .setFooter({ text: `${SERVER_NAME} â€¢ Le rose, l'or, le pouvoir.` })
       .setTimestamp();
     await reglement.send({ embeds: [embed] }).catch(() => {});
   }
 
   // Bienvenue
-  const bienvenue = find('👋┃bienvenue');
+  const bienvenue = find('ðŸ‘‹â”ƒbienvenue');
   if (bienvenue && bienvenue.isTextBased()) {
     const embed = new EmbedBuilder()
       .setColor(THEME.gold)
-      .setTitle('💎 BIENVENUE CHEZ CARTIER LES FLAMANTS 💎')
+      .setTitle('ðŸ’Ž BIENVENUE CHEZ CARTIER LES FLAMANTS ðŸ’Ž')
       .setThumbnail(BANNER)
       .setDescription(
         `**${SERVER_NAME}** t'ouvre ses portes.\n\n` +
-        `🦩 Thème: **Cartier / Flamants / FiveM**\n` +
-        `🌴 Ambiance: luxe, rose, business, loyauté\n\n` +
+        `ðŸ¦© ThÃ¨me: **Cartier / Flamants / FiveM**\n` +
+        `ðŸŒ´ Ambiance: luxe, rose, business, loyautÃ©\n\n` +
         `**Pour commencer :**\n` +
-        `> 1. Lis <#${reglement ? reglement.id : 'règlement'}>\n` +
-        `> 2. Prends tes rôles dans <#${(find('🎭┃obtenir-rôles')||{}).id || 'roles'}>\n` +
-        `> 3. Rejoins le serveur FiveM via <#${(find('🔌┃connexion-fivem')||{}).id || 'connexion'}>\n` +
+        `> 1. Lis <#${reglement ? reglement.id : 'rÃ¨glement'}>\n` +
+        `> 2. Prends tes rÃ´les dans <#${(find('ðŸŽ­â”ƒobtenir-rÃ´les')||{}).id || 'roles'}>\n` +
+        `> 3. Rejoins le serveur FiveM via <#${(find('ðŸ”Œâ”ƒconnexion-fivem')||{}).id || 'connexion'}>\n` +
         `> 4. Fais ta demande whitelist si besoin\n\n` +
         `**Le cartel te surveille. Fais honneur au flamant.**`
       )
@@ -448,22 +448,22 @@ async function postEmbeds(guild, channelMap, roleIds) {
   }
 
   // Connexion FiveM
-  const connexion = find('🔌┃connexion-fivem');
+  const connexion = find('ðŸ”Œâ”ƒconnexion-fivem');
   if (connexion && connexion.isTextBased()) {
     const embed = new EmbedBuilder()
       .setColor(THEME.pink)
-      .setTitle('🌴 CONNEXION FIVEM — CARTIER LES FLAMANTS')
+      .setTitle('ðŸŒ´ CONNEXION FIVEM â€” CARTIER LES FLAMANTS')
       .setDescription(
         `**Serveur:** ${SERVER_NAME}\n\n` +
         `**F8 connect:**\n\`\`\`\nconnect ${CFX_CODE}\n\`\`\`\n` +
         `**Lien direct:** ${CONNECT_URL}\n\n` +
         `**Checklist avant de te connecter :**\n` +
-        `• FiveM à jour\n` +
-        `• Lis le règlement RP\n` +
-        `• Whitelist validée (si requise)\n` +
-        `• Micro fonctionnel\n` +
-        `• Nom RP propre\n\n` +
-        `**En cas de problème:** ouvre un ticket dans <#${(find('🎫┃tickets')||{}).id || 'tickets'}>`
+        `â€¢ FiveM Ã  jour\n` +
+        `â€¢ Lis le rÃ¨glement RP\n` +
+        `â€¢ Whitelist validÃ©e (si requise)\n` +
+        `â€¢ Micro fonctionnel\n` +
+        `â€¢ Nom RP propre\n\n` +
+        `**En cas de problÃ¨me:** ouvre un ticket dans <#${(find('ðŸŽ«â”ƒtickets')||{}).id || 'tickets'}>`
       )
       .setFooter({ text: `CFX: ${CFX_CODE}` })
       .setTimestamp();
@@ -474,57 +474,57 @@ async function postEmbeds(guild, channelMap, roleIds) {
   }
 
   // Lore
-  const lore = find('🗺┃lore-cartier');
+  const lore = find('ðŸ—ºâ”ƒlore-cartier');
   if (lore && lore.isTextBased()) {
     const embed = new EmbedBuilder()
       .setColor(THEME.gold)
-      .setTitle('🦩 LORE — CARTIER LES FLAMANTS')
+      .setTitle('ðŸ¦© LORE â€” CARTIER LES FLAMANTS')
       .setDescription(
         `**Cartier Les Flamants** n'est pas un simple gang. C'est une marque, une famille, un empire.\n\n` +
-        `Nés dans le béton chaud, les Flamants ont bâti leur nom sur le style, la discrétion et le business.\n` +
-        `Le rose pour la signature. L'or pour le pouvoir. Le flamant pour rappeler qu'on reste élégant même dans la rue.\n\n` +
+        `NÃ©s dans le bÃ©ton chaud, les Flamants ont bÃ¢ti leur nom sur le style, la discrÃ©tion et le business.\n` +
+        `Le rose pour la signature. L'or pour le pouvoir. Le flamant pour rappeler qu'on reste Ã©lÃ©gant mÃªme dans la rue.\n\n` +
         `**Valeurs:**\n` +
-        `• Loyauté envers la famille\n` +
-        `• Silence sur les affaires\n` +
-        `• Respect du territoire\n` +
-        `• Argent propre en vitrine, sale en coulisse\n\n` +
-        `**Hiérarchie:**\n` +
-        `👑 Patron Cartier\n` +
-        `💎 Sous-Patron\n` +
-        `🦩 Flamant Royal\n` +
-        `🔫 OG Cartier\n` +
-        `💰 Gros Bonnet\n` +
-        `🌴 Soldat Flamant\n` +
-        `🩷 Membre Cartier\n\n` +
-        `*On ne rejoint pas Cartier. On le mérite.*`
+        `â€¢ LoyautÃ© envers la famille\n` +
+        `â€¢ Silence sur les affaires\n` +
+        `â€¢ Respect du territoire\n` +
+        `â€¢ Argent propre en vitrine, sale en coulisse\n\n` +
+        `**HiÃ©rarchie:**\n` +
+        `ðŸ‘‘ Patron Cartier\n` +
+        `ðŸ’Ž Sous-Patron\n` +
+        `ðŸ¦© Flamant Royal\n` +
+        `ðŸ”« OG Cartier\n` +
+        `ðŸ’° Gros Bonnet\n` +
+        `ðŸŒ´ Soldat Flamant\n` +
+        `ðŸ©· Membre Cartier\n\n` +
+        `*On ne rejoint pas Cartier. On le mÃ©rite.*`
       )
       .setFooter({ text: SERVER_NAME })
       .setTimestamp();
     await lore.send({ embeds: [embed] }).catch(() => {});
   }
 
-  // Règlement RP
-  const regRp = find('📝┃règlement-rp');
+  // RÃ¨glement RP
+  const regRp = find('ðŸ“â”ƒrÃ¨glement-rp');
   if (regRp && regRp.isTextBased()) {
     const embed = new EmbedBuilder()
       .setColor(THEME.black)
-      .setTitle('📕 RÈGLEMENT RP — FIVE M')
+      .setTitle('ðŸ“• RÃˆGLEMENT RP â€” FIVE M')
       .setDescription(
-        `**Règles de base :**\n` +
-        `• **No Fear RP** : tu dois craindre pour ta vie.\n` +
-        `• **No Pain RP** : tu joues la douleur.\n` +
-        `• **No MetaGaming** : pas d'infos hors RP.\n` +
-        `• **No PowerGaming** : actions réalistes uniquement.\n` +
-        `• **No FreeKill / FreePunch** : raison RP obligatoire.\n` +
-        `• **No RevengeKill** : mort RP = pas de vengeance.\n` +
-        `• **Respect New Life Rule (NLR)** : tu oublies la scène de ta mort.\n\n` +
-        `**Illégal / Cartel :**\n` +
-        `• Les scènes doivent être jouées proprement (négociation, sommations, fairplay).\n` +
-        `• Pas de win RP forcé.\n` +
-        `• Respecte les zones safe et les règles serveur.\n\n` +
+        `**RÃ¨gles de base :**\n` +
+        `â€¢ **No Fear RP** : tu dois craindre pour ta vie.\n` +
+        `â€¢ **No Pain RP** : tu joues la douleur.\n` +
+        `â€¢ **No MetaGaming** : pas d'infos hors RP.\n` +
+        `â€¢ **No PowerGaming** : actions rÃ©alistes uniquement.\n` +
+        `â€¢ **No FreeKill / FreePunch** : raison RP obligatoire.\n` +
+        `â€¢ **No RevengeKill** : mort RP = pas de vengeance.\n` +
+        `â€¢ **Respect New Life Rule (NLR)** : tu oublies la scÃ¨ne de ta mort.\n\n` +
+        `**IllÃ©gal / Cartel :**\n` +
+        `â€¢ Les scÃ¨nes doivent Ãªtre jouÃ©es proprement (nÃ©gociation, sommations, fairplay).\n` +
+        `â€¢ Pas de win RP forcÃ©.\n` +
+        `â€¢ Respecte les zones safe et les rÃ¨gles serveur.\n\n` +
         `**HRP :**\n` +
-        `• Pas d'insulte HRP en scène.\n` +
-        `• Un souci ? Termine la scène puis ticket staff.`
+        `â€¢ Pas d'insulte HRP en scÃ¨ne.\n` +
+        `â€¢ Un souci ? Termine la scÃ¨ne puis ticket staff.`
       )
       .setFooter({ text: `${SERVER_NAME} RP` })
       .setTimestamp();
@@ -532,96 +532,96 @@ async function postEmbeds(guild, channelMap, roleIds) {
   }
 
   // Whitelist
-  const wl = find('📋┃whitelist');
+  const wl = find('ðŸ“‹â”ƒwhitelist');
   if (wl && wl.isTextBased()) {
     const embed = new EmbedBuilder()
       .setColor(THEME.green)
-      .setTitle('✅ WHITELIST — CANDIDATURE')
+      .setTitle('âœ… WHITELIST â€” CANDIDATURE')
       .setDescription(
-        `Pour rejoindre le serveur en whitelist, ouvre un ticket dans <#${(find('🎫┃tickets')||{}).id || 'tickets'}> avec le format :\n\n` +
+        `Pour rejoindre le serveur en whitelist, ouvre un ticket dans <#${(find('ðŸŽ«â”ƒtickets')||{}).id || 'tickets'}> avec le format :\n\n` +
         `\`\`\`\n` +
-        `Prénom RP:\n` +
-        `Âge IRL:\n` +
-        `Âge RP:\n` +
-        `Expérience RP (heures/serveurs):\n` +
+        `PrÃ©nom RP:\n` +
+        `Ã‚ge IRL:\n` +
+        `Ã‚ge RP:\n` +
+        `ExpÃ©rience RP (heures/serveurs):\n` +
         `Histoire du personnage (5 lignes min):\n` +
         `Objectifs RP:\n` +
-        `Disponibilités:\n` +
+        `DisponibilitÃ©s:\n` +
         `\`\`\`\n` +
-        `Le staff te répondra rapidement.`
+        `Le staff te rÃ©pondra rapidement.`
       )
       .setFooter({ text: SERVER_NAME })
       .setTimestamp();
     await wl.send({ embeds: [embed] }).catch(() => {});
   }
 
-  // Rôles
-  const rolesCh = find('🎭┃obtenir-rôles');
+  // RÃ´les
+  const rolesCh = find('ðŸŽ­â”ƒobtenir-rÃ´les');
   if (rolesCh && rolesCh.isTextBased()) {
     const embed = new EmbedBuilder()
       .setColor(THEME.pink)
-      .setTitle('🎭 RÔLES — CARTIER LES FLAMANTS')
+      .setTitle('ðŸŽ­ RÃ”LES â€” CARTIER LES FLAMANTS')
       .setDescription(
-        `Clique sur les boutons pour obtenir/retirer un rôle.\n\n` +
-        `🏙️ <@&${roleIds.citoyen}> — Accès communauté\n` +
-        `🤝 <@&${roleIds.allies}> — Allié du cartel\n` +
-        `*Les rôles cartel/staff sont donnés par la hiérarchie.*\n\n` +
-        `*Les rôles cartel/staff sont donnés par la hiérarchie.*`
+        `Clique sur les boutons pour obtenir/retirer un rÃ´le.\n\n` +
+        `ðŸ™ï¸ <@&${roleIds.citoyen}> â€” AccÃ¨s communautÃ©\n` +
+        `ðŸ¤ <@&${roleIds.allies}> â€” AlliÃ© du cartel\n` +
+        `*Les rÃ´les cartel/staff sont donnÃ©s par la hiÃ©rarchie.*\n\n` +
+        `*Les rÃ´les cartel/staff sont donnÃ©s par la hiÃ©rarchie.*`
       )
       .setFooter({ text: SERVER_NAME });
     const row = new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId('role_citoyen').setLabel('Citoyen').setEmoji('🏙️').setStyle(ButtonStyle.Secondary),
-      new ButtonBuilder().setCustomId('role_allies').setLabel('Allié').setEmoji('🤝').setStyle(ButtonStyle.Secondary),    );
+      new ButtonBuilder().setCustomId('role_citoyen').setLabel('Citoyen').setEmoji('ðŸ™ï¸').setStyle(ButtonStyle.Secondary),
+      new ButtonBuilder().setCustomId('role_allies').setLabel('AlliÃ©').setEmoji('ðŸ¤').setStyle(ButtonStyle.Secondary),    );
     await rolesCh.send({ embeds: [embed], components: [row] }).catch(() => {});
   }
 
   // Ticket panel
-  const tickets = find('🎫┃tickets');
+  const tickets = find('ðŸŽ«â”ƒtickets');
   if (tickets && tickets.isTextBased()) {
     const embed = new EmbedBuilder()
       .setColor(THEME.gold)
-      .setTitle('🎫 SUPPORT / TICKETS')
+      .setTitle('ðŸŽ« SUPPORT / TICKETS')
       .setDescription(
         `Besoin d'aide ? Ouvre un ticket.\n\n` +
         `**Types :**\n` +
-        `• 📋 Whitelist / Recrutement\n` +
-        `• 🛠 Support technique\n` +
-        `• 🚨 Report joueur / scène\n` +
-        `• 🤝 Partenariat / Alliance\n\n` +
-        `Clique sur le bouton ci-dessous, un salon privé sera créé.`
+        `â€¢ ðŸ“‹ Whitelist / Recrutement\n` +
+        `â€¢ ðŸ›  Support technique\n` +
+        `â€¢ ðŸš¨ Report joueur / scÃ¨ne\n` +
+        `â€¢ ðŸ¤ Partenariat / Alliance\n\n` +
+        `Clique sur le bouton ci-dessous, un salon privÃ© sera crÃ©Ã©.`
       )
-      .setFooter({ text: `${SERVER_NAME} • Support` });
+      .setFooter({ text: `${SERVER_NAME} â€¢ Support` });
     const row = new ActionRowBuilder().addComponents(
-      new ButtonBuilder().setCustomId('ticket_open').setLabel('Ouvrir un ticket').setEmoji('🎫').setStyle(ButtonStyle.Primary),
-      new ButtonBuilder().setCustomId('ticket_close').setLabel('Fermer le ticket').setEmoji('🔒').setStyle(ButtonStyle.Danger),
+      new ButtonBuilder().setCustomId('ticket_open').setLabel('Ouvrir un ticket').setEmoji('ðŸŽ«').setStyle(ButtonStyle.Primary),
+      new ButtonBuilder().setCustomId('ticket_close').setLabel('Fermer le ticket').setEmoji('ðŸ”’').setStyle(ButtonStyle.Danger),
     );
     await tickets.send({ embeds: [embed], components: [row] }).catch(() => {});
   }
 
   // Liens utiles
-  const liens = find('🔗┃liens-utiles');
+  const liens = find('ðŸ”—â”ƒliens-utiles');
   if (liens && liens.isTextBased()) {
     const embed = new EmbedBuilder()
       .setColor(THEME.pink)
-      .setTitle('🔗 LIENS UTILES')
+      .setTitle('ðŸ”— LIENS UTILES')
       .setDescription(
         `**FiveM:** ${CONNECT_URL}\n` +
         `**CFX:** https://cfx.re/join/${CFX_CODE}\n\n` +
-        `**Réseaux (à modifier dans config/embeds):**\n` +
-        `• TikTok: https://tiktok.com/@tonserveur\n` +
-        `• YouTube: https://youtube.com/@tonserveur\n` +
-        `• Instagram: https://instagram.com/tonserveur\n\n` +
+        `**RÃ©seaux (Ã  modifier dans config/embeds):**\n` +
+        `â€¢ TikTok: https://tiktok.com/@tonserveur\n` +
+        `â€¢ YouTube: https://youtube.com/@tonserveur\n` +
+        `â€¢ Instagram: https://instagram.com/tonserveur\n\n` +
         `*Demande au staff pour mettre les vrais liens.*`
       )
       .setFooter({ text: SERVER_NAME });
     await liens.send({ embeds: [embed] }).catch(() => {});
   }
 
-  log('  Embeds publiés.');
+  log('  Embeds publiÃ©s.');
 }
 
 // -------------------- BOT RUNTIME --------------------
-// Setup mode: intents minimaux pour éviter l'erreur "disallowed intents" si les intents privilégiés ne sont pas activés.
+// Setup mode: intents minimaux pour Ã©viter l'erreur "disallowed intents" si les intents privilÃ©giÃ©s ne sont pas activÃ©s.
 const MODE = (process.env.MODE || process.argv[2] || 'bot').toLowerCase(); // setup | bot
 const minimalIntents = [GatewayIntentBits.Guilds];
 const fullIntents = [
@@ -641,7 +641,7 @@ const client = new Client({
 
 
 client.once('ready', async () => {
-  log(`Connecté en tant que ${client.user.tag}`);
+  log(`ConnectÃ© en tant que ${client.user.tag}`);
   client.user.setPresence({
     activities: [{ name: `${SERVER_NAME} | FiveM`, type: 3 }], // Watching
     status: 'online',
@@ -674,47 +674,55 @@ client.once('ready', async () => {
     return;
   }
 
-  log('Bot en ligne. Prêt (welcome, tickets, commandes).');
+  log('Bot en ligne. PrÃªt (welcome, tickets, commandes).');
 });
 
 async function registerCommands(guildId) {
   if (!CLIENT_ID || CLIENT_ID.includes('MET_L_ID')) {
-    log('clientId manquant dans config.json: slash commands globalement ignorées (les boutons fonctionnent).');
+    log('clientId manquant dans config.json: slash commands globalement ignorÃ©es (les boutons fonctionnent).');
     return;
   }
   const commands = [
-    new SlashCommandBuilder().setName('ping').setDescription('Vérifier si le bot est en ligne'),
+    new SlashCommandBuilder().setName('ping').setDescription('VÃ©rifier si le bot est en ligne'),
     new SlashCommandBuilder().setName('setup').setDescription('Lancer le setup complet du serveur (admin)'),
     new SlashCommandBuilder().setName('ticketpanel').setDescription('Republier le panel tickets (admin)'),
     new SlashCommandBuilder().setName('say').setDescription('Faire parler le bot (admin)')
-      .addStringOption(o => o.setName('message').setDescription('Message à envoyer').setRequired(true)),
+      .addStringOption(o => o.setName('message').setDescription('Message Ã  envoyer').setRequired(true)),
     new SlashCommandBuilder().setName('clear').setDescription('Supprimer des messages (admin)')
       .addIntegerOption(o => o.setName('nombre').setDescription('Nombre (1-100)').setRequired(true).setMinValue(1).setMaxValue(100)),
-    new SlashCommandBuilder().setName('wl').setDescription('Donner le rôle whitelist à un membre (staff)')
-      .addUserOption(o => o.setName('membre').setDescription('Membre à whitelist').setRequired(true)),
+    new SlashCommandBuilder().setName('wl').setDescription('Donner le rÃ´le whitelist Ã  un membre (staff)')
+      .addUserOption(o => o.setName('membre').setDescription('Membre Ã  whitelist').setRequired(true)),
   ].map(c => c.toJSON());
 
   const rest = new REST({ version: '10' }).setToken(TOKEN);
   await rest.put(Routes.applicationGuildCommands(CLIENT_ID, guildId), { body: commands });
-  log('Slash commands enregistrées.');
+  log('Slash commands enregistrÃ©es.');
 }
 
 // Welcome
+async function ensureMembreCartier(member) {
+  try {
+    const role = member.guild.roles.cache.find(r => r.name.includes('Membre Cartier'));
+    if (role && !member.roles.cache.has(role.id)) await member.roles.add(role, 'Autorole Membre Cartier').catch(() => {});
+  } catch {}
+}
+
 client.on('guildMemberAdd', async (member) => {
   try {
     const guild = member.guild;
-    // Auto role citoyen
+    // Auto role membre cartier
+    await ensureMembreCartier(member);
     const citoyen = guild.roles.cache.find(r => r.name.includes('Citoyen'));
-    if (citoyen) await member.roles.add(citoyen).catch(() => {});
+    if (citoyen && !member.roles.cache.has(citoyen.id)) await member.roles.add(citoyen).catch(() => {});
 
-    const ch = guild.channels.cache.find(c => c.name === '👋┃bienvenue') || guild.systemChannel;
+    const ch = guild.channels.cache.find(c => c.name === 'ðŸ‘‹â”ƒbienvenue') || guild.systemChannel;
     if (!ch || !ch.isTextBased()) return;
     const embed = new EmbedBuilder()
       .setColor(THEME.pink)
-      .setTitle('🦩 Un nouveau Flamant arrive !')
+      .setTitle('ðŸ¦© Un nouveau Flamant arrive !')
       .setDescription(
         `Bienvenue ${member} sur **${SERVER_NAME}** !\n\n` +
-        `Lis le règlement, prends tes rôles et prépare-toi à représenter Cartier.\n` +
+        `Lis le rÃ¨glement, prends tes rÃ´les et prÃ©pare-toi Ã  reprÃ©senter Cartier.\n` +
         `Membres: **${guild.memberCount}**`
       )
       .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
@@ -723,9 +731,9 @@ client.on('guildMemberAdd', async (member) => {
       .setTimestamp();
     await ch.send({ content: `Bienvenue ${member} !`, embeds: [embed] }).catch(() => {});
 
-    const logCh = guild.channels.cache.find(c => c.name === (config.logChannelName || '📁┃logs'));
+    const logCh = guild.channels.cache.find(c => c.name === (config.logChannelName || 'ðŸ“â”ƒlogs'));
     if (logCh && logCh.isTextBased()) {
-      await logCh.send(`✅ **Join:** ${member.user.tag} (${member.id})`).catch(() => {});
+      await logCh.send(`âœ… **Join:** ${member.user.tag} (${member.id})`).catch(() => {});
     }
   } catch (e) {
     console.error('welcome error', e.message);
@@ -734,9 +742,9 @@ client.on('guildMemberAdd', async (member) => {
 
 client.on('guildMemberRemove', async (member) => {
   try {
-    const logCh = member.guild.channels.cache.find(c => c.name === (config.logChannelName || '📁┃logs'));
+    const logCh = member.guild.channels.cache.find(c => c.name === (config.logChannelName || 'ðŸ“â”ƒlogs'));
     if (logCh && logCh.isTextBased()) {
-      await logCh.send(`❌ **Leave:** ${member.user.tag} (${member.id})`).catch(() => {});
+      await logCh.send(`âŒ **Leave:** ${member.user.tag} (${member.id})`).catch(() => {});
     }
   } catch (_) {}
 });
@@ -744,6 +752,7 @@ client.on('guildMemberRemove', async (member) => {
 // -------------------- INTERACTIONS --------------------
 client.on('interactionCreate', async (interaction) => {
   try {
+    if (interaction.member && interaction.guild) await ensureMembreCartier(interaction.member);
     if (interaction.isChatInputCommand()) {
       return handleSlash(interaction);
     }
@@ -754,20 +763,20 @@ client.on('interactionCreate', async (interaction) => {
       const key = interaction.customId.replace('role_', '');
       const map = {
         citoyen: 'Citoyen',
-        allies: 'Alliés',
+        allies: 'AlliÃ©s',
       };
       const needle = map[key];
-      if (!needle) return interaction.reply({ content: 'Rôle inconnu.', ephemeral: true });
+      if (!needle) return interaction.reply({ content: 'RÃ´le inconnu.', ephemeral: true });
       const role = interaction.guild.roles.cache.find(r => r.name.includes(needle));
-      if (!role) return interaction.reply({ content: 'Rôle introuvable sur le serveur. Lance le setup.', ephemeral: true });
+      if (!role) return interaction.reply({ content: 'RÃ´le introuvable sur le serveur. Lance le setup.', ephemeral: true });
       const member = interaction.member;
       const has = member.roles.cache.has(role.id);
       if (has) {
         await member.roles.remove(role);
-        return interaction.reply({ content: `❌ Rôle retiré: ${role.name}`, ephemeral: true });
+        return interaction.reply({ content: `âŒ RÃ´le retirÃ©: ${role.name}`, ephemeral: true });
       } else {
         await member.roles.add(role);
-        return interaction.reply({ content: `✅ Rôle ajouté: ${role.name}`, ephemeral: true });
+        return interaction.reply({ content: `âœ… RÃ´le ajoutÃ©: ${role.name}`, ephemeral: true });
       }
     }
 
@@ -795,51 +804,51 @@ client.on('interactionCreate', async (interaction) => {
 async function handleSlash(interaction) {
   const name = interaction.commandName;
   if (name === 'ping') {
-    return interaction.reply({ content: `🦩 Cartier bot en ligne. Latence: ${client.ws.ping}ms`, ephemeral: true });
+    return interaction.reply({ content: `ðŸ¦© Cartier bot en ligne. Latence: ${client.ws.ping}ms`, ephemeral: true });
   }
 
   const isAdmin = interaction.memberPermissions?.has(PermissionFlagsBits.Administrator) || interaction.user.id === OWNER_ID;
 
   if (name === 'setup') {
-    if (!isAdmin) return interaction.reply({ content: 'Réservé admin.', ephemeral: true });
-    await interaction.reply({ content: '⏳ Setup en cours... regarde la console du bot.', ephemeral: true });
+    if (!isAdmin) return interaction.reply({ content: 'RÃ©servÃ© admin.', ephemeral: true });
+    await interaction.reply({ content: 'â³ Setup en cours... regarde la console du bot.', ephemeral: true });
     await setupGuild(interaction.guild);
     return;
   }
 
   if (name === 'ticketpanel') {
-    if (!isAdmin) return interaction.reply({ content: 'Réservé admin.', ephemeral: true });
+    if (!isAdmin) return interaction.reply({ content: 'RÃ©servÃ© admin.', ephemeral: true });
     const channelMap = {};
     interaction.guild.channels.cache.forEach(c => { channelMap[c.name] = c; });
     // Build roleIds map by name
     const roleIds = buildRoleIdMap(interaction.guild);
     await postEmbeds(interaction.guild, channelMap, roleIds); // reposts all; simple
-    return interaction.reply({ content: '✅ Panels/embeds republiés.', ephemeral: true });
+    return interaction.reply({ content: 'âœ… Panels/embeds republiÃ©s.', ephemeral: true });
   }
 
   if (name === 'say') {
-    if (!isAdmin) return interaction.reply({ content: 'Réservé admin.', ephemeral: true });
+    if (!isAdmin) return interaction.reply({ content: 'RÃ©servÃ© admin.', ephemeral: true });
     const msg = interaction.options.getString('message', true);
     await interaction.channel.send({ content: msg });
-    return interaction.reply({ content: '✅ Envoyé.', ephemeral: true });
+    return interaction.reply({ content: 'âœ… EnvoyÃ©.', ephemeral: true });
   }
 
   if (name === 'clear') {
-    if (!isAdmin) return interaction.reply({ content: 'Réservé admin.', ephemeral: true });
+    if (!isAdmin) return interaction.reply({ content: 'RÃ©servÃ© admin.', ephemeral: true });
     const n = interaction.options.getInteger('nombre', true);
     await interaction.channel.bulkDelete(n, true);
-    return interaction.reply({ content: `🧹 ${n} messages supprimés.`, ephemeral: true });
+    return interaction.reply({ content: `ðŸ§¹ ${n} messages supprimÃ©s.`, ephemeral: true });
   }
 
   if (name === 'wl') {
-    const isStaff = isAdmin || interaction.member.roles.cache.some(r => r.name.includes('Gérance') || r.name.includes('Ticket Staff'));
-    if (!isStaff) return interaction.reply({ content: 'Réservé staff.', ephemeral: true });
+    const isStaff = isAdmin || interaction.member.roles.cache.some(r => r.name.includes('GÃ©rance') || r.name.includes('Ticket Staff'));
+    if (!isStaff) return interaction.reply({ content: 'RÃ©servÃ© staff.', ephemeral: true });
     const user = interaction.options.getUser('membre', true);
     const member = await interaction.guild.members.fetch(user.id);
     const wlRole = interaction.guild.roles.cache.find(r => r.name.includes('Whitelist'));
-    if (!wlRole) return interaction.reply({ content: 'Rôle Whitelist introuvable.', ephemeral: true });
+    if (!wlRole) return interaction.reply({ content: 'RÃ´le Whitelist introuvable.', ephemeral: true });
     await member.roles.add(wlRole);
-    return interaction.reply({ content: `✅ ${user} est maintenant whitelist (${wlRole}).` });
+    return interaction.reply({ content: `âœ… ${user} est maintenant whitelist (${wlRole}).` });
   }
 }
 
@@ -848,15 +857,15 @@ function buildRoleIdMap(guild) {
   const pairs = {
     patron: 'Patron Cartier',
     souspatron: 'Sous-Patron',
-    gerance: 'Gérance Staff',
-    dev: 'Développeur',
+    gerance: 'GÃ©rance Staff',
+    dev: 'DÃ©veloppeur',
     ticketstaff: 'Ticket Staff',
     flamantroyal: 'Flamant Royal',
     og: 'OG Cartier',
     grosbonnet: 'Gros Bonnet',
     soldat: 'Soldat Flamant',
     membre: 'Membre Cartier',
-    allies: 'Alliés',
+    allies: 'AlliÃ©s',
     whitelist: 'Whitelist',
     citoyen: 'Citoyen',
     bots: 'Bots',
@@ -874,7 +883,7 @@ async function handleTicketOpen(interaction) {
   const user = interaction.user;
   const existing = guild.channels.cache.find(c => c.name === `ticket-${user.username.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20)}` && c.parent && c.parent.name.includes('STAFF'));
   if (existing) {
-    return interaction.reply({ content: `Tu as déjà un ticket: ${existing}`, ephemeral: true });
+    return interaction.reply({ content: `Tu as dÃ©jÃ  un ticket: ${existing}`, ephemeral: true });
   }
 
   const parent = guild.channels.cache.find(c => c.type === ChannelType.GuildCategory && c.name.includes('STAFF'));
@@ -898,43 +907,43 @@ async function handleTicketOpen(interaction) {
 
   const embed = new EmbedBuilder()
     .setColor(THEME.gold)
-    .setTitle('🎫 Ticket ouvert')
+    .setTitle('ðŸŽ« Ticket ouvert')
     .setDescription(
       `Salut ${user}, explique ton besoin clairement.\n\n` +
       `**Merci d'indiquer :**\n` +
-      `• Type de demande (whitelist / support / report / partenariat)\n` +
-      `• Détails précis\n` +
-      `• Preuves si besoin\n\n` +
-      `Un membre du staff va te répondre.`
+      `â€¢ Type de demande (whitelist / support / report / partenariat)\n` +
+      `â€¢ DÃ©tails prÃ©cis\n` +
+      `â€¢ Preuves si besoin\n\n` +
+      `Un membre du staff va te rÃ©pondre.`
     )
     .setFooter({ text: SERVER_NAME })
     .setTimestamp();
 
   const row = new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId('ticket_close').setLabel('Fermer le ticket').setEmoji('🔒').setStyle(ButtonStyle.Danger)
+    new ButtonBuilder().setCustomId('ticket_close').setLabel('Fermer le ticket').setEmoji('ðŸ”’').setStyle(ButtonStyle.Danger)
   );
 
   await ch.send({ content: `${user} <@&${roleIds.ticketstaff || roleIds.gerance || guild.roles.everyone.id}>`, embeds: [embed], components: [row] });
-  await interaction.reply({ content: `✅ Ticket créé: ${ch}`, ephemeral: true });
+  await interaction.reply({ content: `âœ… Ticket crÃ©Ã©: ${ch}`, ephemeral: true });
 
-  const logCh = guild.channels.cache.find(c => c.name === (config.logChannelName || '📁┃logs'));
-  if (logCh && logCh.isTextBased()) logCh.send(`🎫 Ticket ouvert par ${user.tag} -> ${ch}`).catch(() => {});
+  const logCh = guild.channels.cache.find(c => c.name === (config.logChannelName || 'ðŸ“â”ƒlogs'));
+  if (logCh && logCh.isTextBased()) logCh.send(`ðŸŽ« Ticket ouvert par ${user.tag} -> ${ch}`).catch(() => {});
 }
 
 async function handleTicketClose(interaction) {
   const ch = interaction.channel;
   if (!ch || !ch.name.startsWith('ticket-')) {
-    return interaction.reply({ content: 'Ce bouton doit être utilisé dans un ticket.', ephemeral: true });
+    return interaction.reply({ content: 'Ce bouton doit Ãªtre utilisÃ© dans un ticket.', ephemeral: true });
   }
   const isStaff = interaction.memberPermissions?.has(PermissionFlagsBits.ManageChannels) ||
-    interaction.member.roles.cache.some(r => r.name.includes('Gérance') || r.name.includes('Ticket Staff') || r.name.includes('Patron'));
+    interaction.member.roles.cache.some(r => r.name.includes('GÃ©rance') || r.name.includes('Ticket Staff') || r.name.includes('Patron'));
   if (!isStaff) {
     return interaction.reply({ content: 'Seul le staff peut fermer ce ticket.', ephemeral: true });
   }
-  await interaction.reply({ content: '🔒 Fermeture du ticket dans 3 secondes...' });
-  const logCh = interaction.guild.channels.cache.find(c => c.name === (config.logChannelName || '📁┃logs'));
-  if (logCh && logCh.isTextBased()) logCh.send(`🔒 Ticket fermé: ${ch.name} par ${interaction.user.tag}`).catch(() => {});
-  setTimeout(() => ch.delete('Ticket fermé').catch(() => {}), 3000);
+  await interaction.reply({ content: 'ðŸ”’ Fermeture du ticket dans 3 secondes...' });
+  const logCh = interaction.guild.channels.cache.find(c => c.name === (config.logChannelName || 'ðŸ“â”ƒlogs'));
+  if (logCh && logCh.isTextBased()) logCh.send(`ðŸ”’ Ticket fermÃ©: ${ch.name} par ${interaction.user.tag}`).catch(() => {});
+  setTimeout(() => ch.delete('Ticket fermÃ©').catch(() => {}), 3000);
 }
 
 // -------------------- PREFIX COMMANDS --------------------
@@ -947,21 +956,21 @@ client.on('messageCreate', async (message) => {
     const args = content.slice(1).split(/\s+/);
     const cmd = (args.shift() || '').toLowerCase();
     const isAdmin = message.member.permissions.has(PermissionFlagsBits.Administrator) || message.author.id === OWNER_ID;
-    const isStaff = isAdmin || message.member.roles.cache.some(r => r.name.includes('Gérance') || r.name.includes('Ticket Staff'));
+    const isStaff = isAdmin || message.member.roles.cache.some(r => r.name.includes('GÃ©rance') || r.name.includes('Ticket Staff'));
 
     if (cmd === 'ping') {
-      return message.reply(`🦩 Cartier bot en ligne. Latence: ${client.ws.ping}ms`);
+      return message.reply(`ðŸ¦© Cartier bot en ligne. Latence: ${client.ws.ping}ms`);
     }
 
     if (cmd === 'setup') {
-      if (!isAdmin) return message.reply('Réservé admin.');
-      const m = await message.reply('⏳ Setup en cours... regarde la console.');
+      if (!isAdmin) return message.reply('RÃ©servÃ© admin.');
+      const m = await message.reply('â³ Setup en cours... regarde la console.');
       await setupGuild(message.guild);
-      return m.edit('✅ Setup terminé.').catch(() => {});
+      return m.edit('âœ… Setup terminÃ©.').catch(() => {});
     }
 
     if (cmd === 'say') {
-      if (!isAdmin) return message.reply('Réservé admin.');
+      if (!isAdmin) return message.reply('RÃ©servÃ© admin.');
       const text = args.join(' ');
       if (!text) return message.reply('Usage: !say <message>');
       await message.channel.send(text);
@@ -969,49 +978,49 @@ client.on('messageCreate', async (message) => {
     }
 
     if (cmd === 'clear') {
-      if (!isStaff) return message.reply('Réservé staff.');
+      if (!isStaff) return message.reply('RÃ©servÃ© staff.');
       const n = parseInt(args[0], 10);
       if (!n || n < 1 || n > 100) return message.reply('Usage: !clear <1-100>');
       await message.channel.bulkDelete(n, true);
-      const m = await message.channel.send(`🧹 ${n} messages supprimés.`);
+      const m = await message.channel.send(`ðŸ§¹ ${n} messages supprimÃ©s.`);
       setTimeout(() => m.delete().catch(() => {}), 3000);
       return;
     }
 
     if (cmd === 'lock') {
-      if (!isStaff) return message.reply('Réservé staff.');
+      if (!isStaff) return message.reply('RÃ©servÃ© staff.');
       await message.channel.permissionOverwrites.edit(message.guild.roles.everyone, { SendMessages: false });
-      return message.reply('🔒 Salon verrouillé.');
+      return message.reply('ðŸ”’ Salon verrouillÃ©.');
     }
 
     if (cmd === 'unlock') {
-      if (!isStaff) return message.reply('Réservé staff.');
+      if (!isStaff) return message.reply('RÃ©servÃ© staff.');
       await message.channel.permissionOverwrites.edit(message.guild.roles.everyone, { SendMessages: null });
-      return message.reply('🔓 Salon déverrouillé.');
+      return message.reply('ðŸ”“ Salon dÃ©verrouillÃ©.');
     }
 
     if (cmd === 'wl') {
-      if (!isStaff) return message.reply('Réservé staff.');
+      if (!isStaff) return message.reply('RÃ©servÃ© staff.');
       const member = message.mentions.members.first();
       if (!member) return message.reply('Usage: !wl @membre');
       const wlRole = message.guild.roles.cache.find(r => r.name.includes('Whitelist'));
-      if (!wlRole) return message.reply('Rôle Whitelist introuvable.');
+      if (!wlRole) return message.reply('RÃ´le Whitelist introuvable.');
       await member.roles.add(wlRole);
-      return message.reply(`✅ ${member} whitelisté.`);
+      return message.reply(`âœ… ${member} whitelistÃ©.`);
     }
 
     if (cmd === 'help') {
       const embed = new EmbedBuilder()
         .setColor(THEME.pink)
-        .setTitle('🦩 Commandes Cartier Bot')
+        .setTitle('ðŸ¦© Commandes Cartier Bot')
         .setDescription(
-          '**Membres**\n`!ping` — statut du bot\n\n' +
+          '**Membres**\n`!ping` â€” statut du bot\n\n' +
           '**Staff/Admin**\n' +
-          '`!setup` — construit le serveur complet\n' +
-          '`!say <message>` — faire parler le bot\n' +
-          '`!clear <n>` — supprimer des messages\n' +
-          '`!lock` / `!unlock` — verrouiller le salon\n' +
-          '`!wl @membre` — donner whitelist\n\n' +
+          '`!setup` â€” construit le serveur complet\n' +
+          '`!say <message>` â€” faire parler le bot\n' +
+          '`!clear <n>` â€” supprimer des messages\n' +
+          '`!lock` / `!unlock` â€” verrouiller le salon\n' +
+          '`!wl @membre` â€” donner whitelist\n\n' +
           '**Slash**\n`/ping` `/setup` `/ticketpanel` `/say` `/clear` `/wl`'
         )
         .setFooter({ text: SERVER_NAME });
@@ -1034,3 +1043,5 @@ main().catch((e) => {
   console.error('Erreur fatale:', e);
   process.exit(1);
 });
+
+
