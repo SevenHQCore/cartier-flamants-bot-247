@@ -128,6 +128,198 @@ function roleDefs() {
 }
 
 // -------------------- CHANNEL STRUCTURE --------------------
+function channelStructure() {
+  return [
+    {
+      name: '👋┃ACCUEIL',
+      kind: 'category',
+      children: [
+        { name: '👋┃bienvenue', kind: 'text', topic: 'Bienvenue sur Cartier Les Flamants.' },
+        { name: '📜┃règlement', kind: 'text', topic: 'Règlement du serveur.' },
+        { name: '📢┃annonces', kind: 'text', topic: 'Annonces officielles.' },
+        { name: '🎁┃giveaways', kind: 'text', topic: 'Giveaways et événements.' },
+        { name: '🎭┃obtenir-rôles', kind: 'text', topic: 'Choisis tes rôles.' },
+        { name: '🔗┃liens-utiles', kind: 'text', topic: 'Liens utiles Cartier / FiveM.' },
+      ],
+    },
+    {
+      name: '════『 🌴 FIVEM 』════',
+      kind: 'category',
+      children: [
+        { name: '🔌┃connexion-fivem', kind: 'text', topic: 'Comment rejoindre le serveur FiveM.' },
+        { name: '📋┃whitelist', kind: 'text', topic: 'Infos whitelist.' },
+        { name: '📜┃règlement-rp', kind: 'text', topic: 'Règlement RP.' },
+        { name: '🗺┃lore-cartier', kind: 'text', topic: 'Lore Cartier Les Flamants.' },
+        { name: '📷┃screens-clips', kind: 'text', topic: 'Screenshots et clips.' },
+        { name: '💡┃suggestions', kind: 'text', topic: 'Suggestions de la communauté.' },
+      ],
+    },
+    {
+      name: '════『 💬 COMMUNAUTÉ 』════',
+      kind: 'category',
+      children: [
+        { name: '💬┃général', kind: 'text', topic: 'Discussion générale.' },
+        { name: '🤖┃commandes-bot', kind: 'text', topic: 'Commandes du bot.' },
+        { name: '📸┃media', kind: 'text', topic: 'Photos / médias.' },
+        { name: '🎵┃musique', kind: 'text', topic: 'Partage ta musique.' },
+      ],
+    },
+    {
+      name: '════『 🦩 CARTIER PRIVÉ 』════',
+      kind: 'category',
+      children: [
+        { name: '🦩┃cartier-chat', kind: 'text', topic: 'Chat privé Cartier.' },
+        { name: '📦┃stocks-matos', kind: 'text', topic: 'Stocks et matériel.' },
+        { name: '🌿┃récolte-traitement', kind: 'text', topic: 'Récolte et traitement.' },
+        { name: '💰┃ventes-compta', kind: 'text', topic: 'Ventes et compta.' },
+        { name: '🗓┃planning-op', kind: 'text', topic: 'Planning des opérations.' },
+        { name: '📸┃preuves-op', kind: 'text', topic: 'Preuves OP.' },
+      ],
+    },
+    {
+      name: '════『 🔫 HAUT CARTIER 』════',
+      kind: 'category',
+      private: true,
+      children: [
+        { name: '🔫┃haut-commandement', kind: 'text', topic: 'Haut commandement.' },
+        { name: '🧾┃dossiers-rp', kind: 'text', topic: 'Dossiers RP.' },
+        { name: '🤝┃diplomatie', kind: 'text', topic: 'Diplomatie.' },
+      ],
+    },
+    {
+      name: '════『 🎙 VOCAL 』════',
+      kind: 'category',
+      children: [
+        { name: '🔊┃Général', kind: 'voice' },
+        { name: '🦩┃Cartier Lounge', kind: 'voice' },
+        { name: '🔫┃Réunion OP', kind: 'voice' },
+        { name: '👑┃Haut Commandement', kind: 'voice' },
+        { name: '🎵┃Musique', kind: 'voice' },
+        { name: '💤┃AFK', kind: 'voice' },
+      ],
+    },
+    {
+      name: '════『 🛡️ STAFF 』════',
+      kind: 'category',
+      children: [
+        { name: '💬┃staff-chat', kind: 'text', topic: 'Chat staff.' },
+        { name: '🎫┃tickets', kind: 'text', topic: 'Support tickets.' },
+        { name: '📥┃logs', kind: 'text', topic: 'Logs du bot.' },
+        { name: '📝┃dossiers-staff', kind: 'text', topic: 'Dossiers staff.' },
+        { name: '🚨┃reports', kind: 'text', topic: 'Reports.' },
+      ],
+    },
+  ];
+}
+
+function roleDefs() {
+  return [
+    { key: 'patron', name: 'ðŸ‘‘ | Patron Cartier', color: 0xd4af37, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.Administrator] },
+    { key: 'souspatron', name: 'ðŸ’Ž | Sous-Patron', color: 0xffc857, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.Administrator] },
+        { key: 'grandgerant', name: '💎 | Grand Gérant', color: 0xE67E22, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.KickMembers, PermissionFlagsBits.BanMembers, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.ManageRoles, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.DeafenMembers, PermissionFlagsBits.ManageNicknames, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { key: 'gerant', name: '💼 | Gérant', color: 0xF1C40F, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.KickMembers, PermissionFlagsBits.BanMembers, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.ManageRoles, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.DeafenMembers, PermissionFlagsBits.ManageNicknames, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+{ key: 'gerance', name: 'ðŸ›¡ï¸ | GÃ©rance Staff', color: 0xe74c3c, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.KickMembers, PermissionFlagsBits.BanMembers, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.ManageRoles, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.DeafenMembers, PermissionFlagsBits.ManageNicknames, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { key: 'dev', name: 'âš™ï¸ | DÃ©veloppeur', color: 0x3498db, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.ManageWebhooks, PermissionFlagsBits.EmbedLinks, PermissionFlagsBits.AttachFiles, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { key: 'ticketstaff', name: 'ðŸŽ« | Ticket Staff', color: 0xe67e22, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.ManageMessages, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { key: 'flamantroyal', name: 'ðŸ¦© | Flamant Royal', color: 0xff4fa3, hoist: true, mentionable: true, permissions: [] },
+    { key: 'og', name: 'ðŸ”« | OG Cartier', color: 0xff2d8a, hoist: true, mentionable: true, permissions: [] },
+    { key: 'grosbonnet', name: 'ðŸ’° | Gros Bonnet', color: 0xf1c40f, hoist: true, mentionable: true, permissions: [] },
+    { key: 'soldat', name: 'ðŸŒ´ | Soldat Flamant', color: 0xff85c2, hoist: true, mentionable: false, permissions: [] },
+        { key: 'guetteur', name: '👁️ | Guetteur', color: 0x3498DB, hoist: true, mentionable: false, permissions: [] },
+    { key: 'charbonneur', name: '⛏️ | Charbonneur', color: 0x607D8B, hoist: true, mentionable: false, permissions: [] },
+    { key: 'jobeur', name: '🔧 | Jobeur', color: 0x95A5A6, hoist: true, mentionable: false, permissions: [] },
+{ key: 'membre', name: 'ðŸ©· | Membre Cartier', color: 0xffb3d9, hoist: true, mentionable: false, permissions: [] },
+    { key: 'allies', name: 'ðŸ¤ | AlliÃ©s', color: 0x2ecc71, hoist: true, mentionable: false, permissions: [] },
+    { key: 'whitelist', name: 'âœ… | Whitelist', color: 0x57f287, hoist: false, mentionable: false, permissions: [] },
+    { key: 'citoyen', name: 'ðŸŽ­ | Citoyen', color: 0x95a5a6, hoist: false, mentionable: false, permissions: [] },
+    { key: 'bots', name: 'ðŸ¤– | Bots', color: 0x7289da, hoist: false, mentionable: false, permissions: [] },
+    { key: 'muted', name: 'ðŸ”‡ | Muted', color: 0x4a4a4a, hoist: false, mentionable: false, permissions: [] },
+  ];
+}
+
+// -------------------- CHANNEL STRUCTURE --------------------
+function channelStructure() {
+  return [
+    {
+      name: '📌┃INFORMATIONS',
+      kind: 'category',
+      children: [
+        { name: '📜┃règlement', kind: 'text', topic: 'Règlement officiel du serveur Cartier Les Flamants.' },
+        { name: '📢┃annonces', kind: 'text', topic: 'Annonces officielles du serveur.' },
+        { name: '📊┃sondages', kind: 'text', topic: 'Sondages et votes de la communauté.' },
+        { name: '🎁┃giveaways', kind: 'text', topic: 'Giveaways et événements.' },
+        { name: '📸┃médias', kind: 'text', topic: 'Médias et contenus du serveur.' },
+        { name: '👋┃bienvenue', kind: 'text', topic: 'Bienvenue aux nouveaux membres.' },
+      ],
+    },
+    {
+      name: '💬┃COMMUNAUTÉ',
+      kind: 'category',
+      children: [
+        { name: '💬┃discussion', kind: 'text', topic: 'Discussion générale.' },
+        { name: '🤖┃commandes-bot', kind: 'text', topic: 'Commandes bot.' },
+        { name: '📷┃screens', kind: 'text', topic: 'Screenshots et clips.' },
+        { name: '🔊┃Vocal Général', kind: 'voice' },
+      ],
+    },
+    {
+      name: '🌴┃CARTIER CARTEL',
+      kind: 'category',
+      children: [
+        { name: '🌴┃discussion-cartel', kind: 'text', topic: 'Discussion interne cartel.' },
+        { name: '📋┃organisation', kind: 'text', topic: 'Organisation du cartel.' },
+        { name: '🎯┃missions', kind: 'text', topic: 'Missions et objectifs.' },
+        { name: '🔊┃Vocal Cartel', kind: 'voice' },
+      ],
+    },
+    {
+      name: '🔒┃CARTIER PRIVÉ',
+      kind: 'category',
+      private: true,
+      children: [
+        { name: '🔒┃haut-cartel', kind: 'text', topic: 'Salon privé haut cartel.' },
+        { name: '💼┃gérance', kind: 'text', topic: 'Gestion du serveur/cartel.' },
+        { name: '🔊┃Vocal Privé', kind: 'voice' },
+      ],
+    },
+    {
+      name: '🎫┃STAFF & SUPPORT',
+      kind: 'category',
+      children: [
+        { name: '🎫┃tickets', kind: 'text', topic: 'Ouvre un ticket ici.' },
+        { name: '📥┃logs-bot', kind: 'text', topic: 'Logs du bot.' },
+        { name: '👮┃staff-chat', kind: 'text', topic: 'Discussion staff.' },
+      ],
+    },
+  ];
+}
+
+function roleDefs() {
+  return [
+    { key: 'patron', name: 'ðŸ‘‘ | Patron Cartier', color: 0xd4af37, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.Administrator] },
+    { key: 'souspatron', name: 'ðŸ’Ž | Sous-Patron', color: 0xffc857, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.Administrator] },
+        { key: 'grandgerant', name: '💎 | Grand Gérant', color: 0xE67E22, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.KickMembers, PermissionFlagsBits.BanMembers, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.ManageRoles, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.DeafenMembers, PermissionFlagsBits.ManageNicknames, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { key: 'gerant', name: '💼 | Gérant', color: 0xF1C40F, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.KickMembers, PermissionFlagsBits.BanMembers, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.ManageRoles, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.DeafenMembers, PermissionFlagsBits.ManageNicknames, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+{ key: 'gerance', name: 'ðŸ›¡ï¸ | GÃ©rance Staff', color: 0xe74c3c, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.KickMembers, PermissionFlagsBits.BanMembers, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.ManageRoles, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.DeafenMembers, PermissionFlagsBits.ManageNicknames, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { key: 'dev', name: 'âš™ï¸ | DÃ©veloppeur', color: 0x3498db, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.ViewAuditLog, PermissionFlagsBits.ManageWebhooks, PermissionFlagsBits.EmbedLinks, PermissionFlagsBits.AttachFiles, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { key: 'ticketstaff', name: 'ðŸŽ« | Ticket Staff', color: 0xe67e22, hoist: true, mentionable: true, permissions: [PermissionFlagsBits.ManageMessages, PermissionFlagsBits.MoveMembers, PermissionFlagsBits.MuteMembers, PermissionFlagsBits.ModerateMembers, PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak] },
+    { key: 'flamantroyal', name: 'ðŸ¦© | Flamant Royal', color: 0xff4fa3, hoist: true, mentionable: true, permissions: [] },
+    { key: 'og', name: 'ðŸ”« | OG Cartier', color: 0xff2d8a, hoist: true, mentionable: true, permissions: [] },
+    { key: 'grosbonnet', name: 'ðŸ’° | Gros Bonnet', color: 0xf1c40f, hoist: true, mentionable: true, permissions: [] },
+    { key: 'soldat', name: 'ðŸŒ´ | Soldat Flamant', color: 0xff85c2, hoist: true, mentionable: false, permissions: [] },
+        { key: 'guetteur', name: '👁️ | Guetteur', color: 0x3498DB, hoist: true, mentionable: false, permissions: [] },
+    { key: 'charbonneur', name: '⛏️ | Charbonneur', color: 0x607D8B, hoist: true, mentionable: false, permissions: [] },
+    { key: 'jobeur', name: '🔧 | Jobeur', color: 0x95A5A6, hoist: true, mentionable: false, permissions: [] },
+{ key: 'membre', name: 'ðŸ©· | Membre Cartier', color: 0xffb3d9, hoist: true, mentionable: false, permissions: [] },
+    { key: 'allies', name: 'ðŸ¤ | AlliÃ©s', color: 0x2ecc71, hoist: true, mentionable: false, permissions: [] },
+    { key: 'whitelist', name: 'âœ… | Whitelist', color: 0x57f287, hoist: false, mentionable: false, permissions: [] },
+    { key: 'citoyen', name: 'ðŸŽ­ | Citoyen', color: 0x95a5a6, hoist: false, mentionable: false, permissions: [] },
+    { key: 'bots', name: 'ðŸ¤– | Bots', color: 0x7289da, hoist: false, mentionable: false, permissions: [] },
+    { key: 'muted', name: 'ðŸ”‡ | Muted', color: 0x4a4a4a, hoist: false, mentionable: false, permissions: [] },
+  ];
+}
+
+// -------------------- CHANNEL STRUCTURE --------------------
 function channelStructure(roleIds, everyoneId) {
   const R = roleIds;
   const E = everyoneId;
@@ -809,7 +1001,7 @@ client.on('interactionCreate', async (interaction) => {
       const key = interaction.customId.replace('role_', '');
       const map = {
         citoyen: 'Citoyen',
-        allies: 'AlliÃ©s',
+        allies: 'Alliés',
       };
       const needle = map[key];
       if (!needle) return interaction.reply({ content: 'RÃ´le inconnu.', ephemeral: true });
@@ -856,45 +1048,45 @@ async function handleSlash(interaction) {
   const isAdmin = interaction.memberPermissions?.has(PermissionFlagsBits.Administrator) || interaction.user.id === OWNER_ID;
 
   if (name === 'setup') {
-    if (!isAdmin) return interaction.reply({ content: 'RÃ©servÃ© admin.', ephemeral: true });
+    if (!isAdmin) return interaction.reply({ content: 'Réservé admin.', ephemeral: true });
     await interaction.reply({ content: 'â³ Setup en cours... regarde la console du bot.', ephemeral: true });
     await setupGuild(interaction.guild);
     return;
   }
 
   if (name === 'ticketpanel') {
-    if (!isAdmin) return interaction.reply({ content: 'RÃ©servÃ© admin.', ephemeral: true });
+    if (!isAdmin) return interaction.reply({ content: 'Réservé admin.', ephemeral: true });
     const channelMap = {};
     interaction.guild.channels.cache.forEach(c => { channelMap[c.name] = c; });
     // Build roleIds map by name
     const roleIds = buildRoleIdMap(interaction.guild);
     await postEmbeds(interaction.guild, channelMap, roleIds); // reposts all; simple
-    return interaction.reply({ content: 'âœ… Panels/embeds republiÃ©s.', ephemeral: true });
+    return interaction.reply({ content: '✅ Panels/embeds republiés.', ephemeral: true });
   }
 
   if (name === 'say') {
-    if (!isAdmin) return interaction.reply({ content: 'RÃ©servÃ© admin.', ephemeral: true });
+    if (!isAdmin) return interaction.reply({ content: 'Réservé admin.', ephemeral: true });
     const msg = interaction.options.getString('message', true);
     await interaction.channel.send({ content: msg });
-    return interaction.reply({ content: 'âœ… EnvoyÃ©.', ephemeral: true });
+    return interaction.reply({ content: '✅ Envoyé.', ephemeral: true });
   }
 
   if (name === 'clear') {
-    if (!isAdmin) return interaction.reply({ content: 'RÃ©servÃ© admin.', ephemeral: true });
+    if (!isAdmin) return interaction.reply({ content: 'Réservé admin.', ephemeral: true });
     const n = interaction.options.getInteger('nombre', true);
     await interaction.channel.bulkDelete(n, true);
-    return interaction.reply({ content: `ðŸ§¹ ${n} messages supprimÃ©s.`, ephemeral: true });
+    return interaction.reply({ content: `🧹 ${n} messages supprimés.`, ephemeral: true });
   }
 
   if (name === 'wl') {
     const isStaff = isAdmin || interaction.member.roles.cache.some(r => r.name.includes('Gérance') || r.name.includes('Grand Gérant') || r.name.includes('Gérant') || r.name.includes('Ticket Staff'));
-    if (!isStaff) return interaction.reply({ content: 'RÃ©servÃ© staff.', ephemeral: true });
+    if (!isStaff) return interaction.reply({ content: 'Réservé staff.', ephemeral: true });
     const user = interaction.options.getUser('membre', true);
     const member = await interaction.guild.members.fetch(user.id);
     const wlRole = interaction.guild.roles.cache.find(r => r.name.includes('Whitelist'));
-    if (!wlRole) return interaction.reply({ content: 'RÃ´le Whitelist introuvable.', ephemeral: true });
+    if (!wlRole) return interaction.reply({ content: 'Rôle Whitelist introuvable.', ephemeral: true });
     await member.roles.add(wlRole);
-    return interaction.reply({ content: `âœ… ${user} est maintenant whitelist (${wlRole}).` });
+    return interaction.reply({ content: `✅ ${user} est maintenant whitelist (${wlRole}).` });
   }
 }
 
@@ -903,15 +1095,15 @@ function buildRoleIdMap(guild) {
   const pairs = {
     patron: 'Patron Cartier',
     souspatron: 'Sous-Patron',
-    gerance: 'GÃ©rance Staff',
-    dev: 'DÃ©veloppeur',
+    gerance: 'Gérance Staff',
+    dev: 'Développeur',
     ticketstaff: 'Ticket Staff',
     flamantroyal: 'Flamant Royal',
     og: 'OG Cartier',
     grosbonnet: 'Gros Bonnet',
     soldat: 'Soldat Flamant',
     membre: 'Membre Cartier',
-    allies: 'AlliÃ©s',
+    allies: 'Alliés',
     whitelist: 'Whitelist',
     citoyen: 'Citoyen',
     bots: 'Bots',
@@ -922,6 +1114,29 @@ function buildRoleIdMap(guild) {
     if (r) map[k] = r.id;
   }
   return map;
+}
+
+async function handleWelcome(member) {
+  try {
+    const guild = member.guild;
+    const ch = guild.channels.cache.find(c => c.name.includes('bienvenue'));
+    if (!ch || !ch.isTextBased()) return;
+    const embed = new EmbedBuilder()
+      .setColor(THEME.gold)
+      .setTitle('👋 Bienvenue sur Cartier Les Flamants')
+      .setDescription(
+        `Bienvenue ${member} sur **${SERVER_NAME}** !\n\n` +
+        `🌴 Passe lire le règlement et prends tes rôles.\n` +
+        `🎮 Connecte-toi au serveur FiveM : **${FIVEM_URL}**\n\n` +
+        `Bon jeu parmi nous.`
+      )
+      .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
+      .setFooter({ text: SERVER_NAME })
+      .setTimestamp();
+    await ch.send({ content: `${member}`, embeds: [embed] });
+  } catch (e) {
+    console.error('Welcome error:', e.message);
+  }
 }
 
 const ticketOpenLocks = new Set();
@@ -1063,14 +1278,14 @@ client.on('messageCreate', async (message) => {
     }
 
     if (cmd === 'setup') {
-      if (!isAdmin) return message.reply('RÃ©servÃ© admin.');
+      if (!isAdmin) return message.reply('Réservé admin.');
       const m = await message.reply('â³ Setup en cours... regarde la console.');
       await setupGuild(message.guild);
       return m.edit('âœ… Setup terminÃ©.').catch(() => {});
     }
 
     if (cmd === 'say') {
-      if (!isAdmin) return message.reply('RÃ©servÃ© admin.');
+      if (!isAdmin) return message.reply('Réservé admin.');
       const text = args.join(' ');
       if (!text) return message.reply('Usage: !say <message>');
       await message.channel.send(text);
@@ -1078,33 +1293,33 @@ client.on('messageCreate', async (message) => {
     }
 
     if (cmd === 'clear') {
-      if (!isStaff) return message.reply('RÃ©servÃ© staff.');
+      if (!isStaff) return message.reply('Réservé staff.');
       const n = parseInt(args[0], 10);
       if (!n || n < 1 || n > 100) return message.reply('Usage: !clear <1-100>');
       await message.channel.bulkDelete(n, true);
-      const m = await message.channel.send(`ðŸ§¹ ${n} messages supprimÃ©s.`);
+      const m = await message.channel.send(`🧹 ${n} messages supprimés.`);
       setTimeout(() => m.delete().catch(() => {}), 3000);
       return;
     }
 
     if (cmd === 'lock') {
-      if (!isStaff) return message.reply('RÃ©servÃ© staff.');
+      if (!isStaff) return message.reply('Réservé staff.');
       await message.channel.permissionOverwrites.edit(message.guild.roles.everyone, { SendMessages: false });
       return message.reply('ðŸ”’ Salon verrouillÃ©.');
     }
 
     if (cmd === 'unlock') {
-      if (!isStaff) return message.reply('RÃ©servÃ© staff.');
+      if (!isStaff) return message.reply('Réservé staff.');
       await message.channel.permissionOverwrites.edit(message.guild.roles.everyone, { SendMessages: null });
       return message.reply('ðŸ”“ Salon dÃ©verrouillÃ©.');
     }
 
     if (cmd === 'wl') {
-      if (!isStaff) return message.reply('RÃ©servÃ© staff.');
+      if (!isStaff) return message.reply('Réservé staff.');
       const member = message.mentions.members.first();
       if (!member) return message.reply('Usage: !wl @membre');
       const wlRole = message.guild.roles.cache.find(r => r.name.includes('Whitelist'));
-      if (!wlRole) return message.reply('RÃ´le Whitelist introuvable.');
+      if (!wlRole) return message.reply('Rôle Whitelist introuvable.');
       await member.roles.add(wlRole);
       return message.reply(`âœ… ${member} whitelistÃ©.`);
     }
