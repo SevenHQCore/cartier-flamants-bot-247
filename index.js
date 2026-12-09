@@ -838,8 +838,8 @@ const fullIntents = [
 ];
 
 const client = new Client({
-  intents: minimalIntents,
-  partials: [Partials.Channel, Partials.Message, Partials.GuildMember, Partials.User],
+  intents: [...minimalIntents, GatewayIntentBits.GuildMessageReactions],
+  partials: [Partials.Channel, Partials.Message, Partials.GuildMember, Partials.User, Partials.Reaction],
 });
 
 
@@ -944,6 +944,31 @@ async function ensureMembreCartier(member) {
     if (role && !member.roles.cache.has(role.id)) await member.roles.add(role, 'Autorole Membre Cartier').catch(() => {});
   } catch {}
 }
+
+
+// Règlement: réaction ✅ => rôle Membre Cartier
+client.on('messageReactionAdd', async (reaction, user) => {
+  try {
+    if (user.bot) return;
+    if (reaction.partial) await reaction.fetch().catch(() => null);
+    if (reaction.message?.partial) await reaction.message.fetch().catch(() => null);
+    const msg = reaction.message;
+    if (!msg?.guild) return;
+    const chName = (msg.channel?.name || '').toLowerCase();
+    if (!chName.includes('règlement') && !chName.includes('reglement')) return;
+    const emoji = reaction.emoji.name;
+    if (emoji !== '✅' && emoji !== 'white_check_mark') return;
+    const member = await msg.guild.members.fetch(user.id).catch(() => null);
+    if (!member) return;
+    const role = msg.guild.roles.cache.find(r => r.name.includes('Membre Cartier'));
+    if (role && !member.roles.cache.has(role.id)) {
+      await member.roles.add(role, 'Validation règlement ✅');
+      console.log('[reglement] role ajouté à', user.tag);
+    }
+  } catch (e) {
+    console.error('reactionAdd error:', e.message);
+  }
+});
 
 client.on('guildMemberAdd', async (member) => {
   try {
